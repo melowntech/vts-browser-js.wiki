@@ -1,1 +1,1 @@
-Welcome to the melown-js wiki!
+Welcome to the melown-api wiki!
