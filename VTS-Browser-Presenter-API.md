@@ -1,13 +1,13 @@
-# Melown API Presenter
+# VTS Browser Presenter API
 
-This Melown API module provides methods for creating basic presentations. 
+This module provides methods for creating basic presentations. 
 
 Note: the URLs used in the examples currently do not work.
 
 ### Usage Example
 ```javascript
 // First define the map we want to present on and then add attributes for presentation. That's it, really that easy.
-var map = new Melown.MapBrowser('map-div', {
+var map = new vts.browser('map-div', {
     position: ["obj",14.824728,50.291323,"float",0,-17,-67,0.00,219,90],
     map: "https://cdn.melown.com/mario/store/melown2015/map-config/melown/Bentky-nad-Jizerou/mapConfig.json",
     presenter : {
@@ -20,7 +20,7 @@ var map = new Melown.MapBrowser('map-div', {
 
 ### Presenter options
 
-You can specify configuration for presentations directly upon creation of the Melown.MapBrowser() object, as shown in the example above.
+You can specify configuration for presentations directly upon creation of the vts.browser() object, as shown in the example above.
 
 #### Config attributes:
 
@@ -54,12 +54,12 @@ You can also control presentations by the Presenter interface. The presenter int
 
 #### Default setup
 
-When you call **Melown.MapBrowser()**, object it creates already **contains** structure for **presentations**, inheriting given config, therefore you can simply use that object and append presentations directly to it (as represented in example below) or specify them in the config input (as seen in [usage example](#usage-example)). The **presentations** object is then held in *object.presentation_* .
+When you call **vts.browser()**, object it creates already **contains** structure for **presentations**, inheriting given config, therefore you can simply use that object and append presentations directly to it (as represented in example below) or specify them in the config input (as seen in [usage example](#usage-example)). The **presentations** object is then held in *object.presentation_* .
 
 #### Presentation examples
 ```javascript
 // First define map we want to present on
-var browser = new Melown.MapBrowser('map-div', {
+var browser = new vts.browser('map-div', {
     position: ["obj",14.824728,50.291323,"float",0,-17,-67,0.00,219,90],
     map: "https://cdn.melown.com/mario/store/melown2015/map-config/melown/Bentky-nad-Jizerou/mapConfig.json"
 });
@@ -126,7 +126,7 @@ And in continuity of above structure, take a look at these **data-mln** types yo
 | -------------------- | ------------ | -------- | -------- |
 | data-mln-style | &lt;article&gt; | [right, wide] | Defines whether you want the presentation to look as a panel on the right side of the page or as subtitles at the bottom of the page. |
 | data-mln-title | &lt;article&gt; | none | Used to describe the presentation purpose. You should put here some meaningful text only. |
-| data-mln-position | &lt;section&gt;, &lt;a&gt; | Options based on Melown API flyTo() function | Defines where should the presentation translate itself. If defined in &lt;section&gt;, it is considered as a default view position upon entering the section. If defined in &lt;a&gt;, it is considered as a flyTo() position upon click. |
+| data-mln-position | &lt;section&gt;, &lt;a&gt; | Options based on VTS Browser Autopilot API flyTo() function | Defines where should the presentation translate itself. If defined in &lt;section&gt;, it is considered as a default view position upon entering the section. If defined in &lt;a&gt;, it is considered as a flyTo() position upon click. |
 | data-mln-transition | &lt;section&gt;, &lt;a&gt; | [null, teleport] | Used to define how transition between views is handled. By default you don't have to define data-mln-transition at all. If you define it as "teleport", instant move to desired location is preformed. |
 | data-mln-autorotate | &lt;section&gt;, &lt;a&gt; | Float | Used to describe whether or not the view should automatically rotate around specified view. |
 | data-mln-navigate | &lt;a&gt; | [first, last, next, prev, #id] | Used to navigate around presentation using steps. You can fly to first and last page of the presentation or step to next/previous one. Or you can insert step number and get to that particular section from anywhere. |
