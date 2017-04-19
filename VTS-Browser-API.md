@@ -55,7 +55,11 @@ More examples can be found [here](#more-examples).
 | controlCompass | Bool | true | true | Sets control visibility |
 | controlZoom | Bool | true | true | Sets control visibility |
 | controlSpace | Bool | true | true | Sets control visibility |
+| controlSearch | Bool | true | true | Sets control visibility |
+| controlSearchValue | String | null | false | Sets initial search value. If position is found map displays this position |
+| controlSearchElement |  HTMLElement/String | null | false | Sets in which HTML element will be search bar placed 
 | controlFullscreen | Bool | false | true | Sets control visibility |
+
 
 #### Advanced Options 
 
