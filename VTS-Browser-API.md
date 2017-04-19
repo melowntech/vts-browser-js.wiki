@@ -8,8 +8,9 @@ Using this API you can easily embed 3D maps into your website with functionality
 
 ### Usage Example
 ```html
+<link rel="stylesheet" type="text/css" href="https://cdn.melown.com/libs/vtsjs/browser/v2/vts-browser.min.css" />
 <script type="text/javascript"
- src="https://cdn.melown.com/libs/melownjs/browser/v2/melown-browser.min.js"></script>
+ src="https://cdn.melown.com/libs/vtsjs/browser/v2/vts-browser.min.js"></script>
 ```
 ```javascript
 var browser = vts.browser('map-div', {
