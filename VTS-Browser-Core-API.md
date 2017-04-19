@@ -9,7 +9,7 @@ The VTS Core API is more low level API than VTS Browser API. The VTS Core API on
 ### Usage Example
 ```html
 <script type="text/javascript"
- src="https://cdn.melown.com/libs/melownjs/core/v2/melown-core.min.js"></script>
+ src="https://cdn.melown.com/libs/vtsjs/browser/v2/vts-core.min.js"></script>
 ```
 ```javascript
 var core = vts.core('map-div', {
