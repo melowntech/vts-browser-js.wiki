@@ -55,6 +55,7 @@ More examples can be found [here](#more-examples).
 | controlCompass | Bool | true | true | Sets control visibility |
 | controlZoom | Bool | true | true | Sets control visibility |
 | controlSpace | Bool | true | true | Sets control visibility |
+| controlFullscreen | Bool | false | true | Sets control visibility |
 
 #### Advanced Options 
 
