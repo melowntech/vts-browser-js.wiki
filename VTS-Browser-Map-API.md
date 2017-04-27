@@ -52,6 +52,7 @@ This VTS Browser Presenter module provides methods for map.
 | -------- | -------- | -------- |
 | getSurfaceHeight(<[Coords](#definition-of-coords)> coords, &lt;Number&gt; precision) | [Number height, Bool precisionReached, Bool heightNotAccesible ] | Returns surface height at given coordinates. If the height reached desired precision then "precisionReached" element value is true. If "precisionReached" element value is false it means the needed data is not loaded yet. You need to keep calling this function at the desired coordinates until "precisionReached" is true. It may happen that height information for the given coordinates is not present at all. In that case the element "heightNotAccesible" is false. |
 | getDistance(<[Coords](#definition-of-coords)> coords, <[Coords](#definition-of-coords)> coords2, &lt;Bool&gt; includingHeight) | [Number distance, Number azimuth] | Returns the shortest distance between the coordinates, and the azimuth from the first coordinate to the second coordinate. The parameter "includingHeight" sets whether coordinates heights will be taken into account for distance computation. |
+| getNED(<[Coords](#definition-of-coords)> coords) | [Matrix](#definition-of-matrix) | Returns the local space matrix for the given coordinates. The North, East, Direction vectors can be extracted from this matrix. |
 | getHitCoords(&lt;Number&gt; screenX, &lt;Number&gt; screenY, &lt;String&gt; heightMode) | [Coords](#definition-of-coords) | Returns navigation coordinates of the surface point lying underneath the screen point defined by the screen coordinates. Possible values for height mode are: "fix", "float". If no surface is present under the provided screen coordinates, null value is returned. |
 |isPointInsideCameraFrustum(&lt;Coords&gt; coords)|Bool| Returns whether the point is visible in the camera frustum. The point is located by physical coordinates. |
 |isBBoxInsideCameraFrustum(&lt;Array of Coords&gt;  bbox)|Bool| Returns whether the axis aligned bounding box is visible in the camera frustum. BBox is defined by two physical coordinates. First coordinates represents BBox corner with minimal values and second represents corner with maximal values. |
@@ -92,9 +93,9 @@ This VTS Browser Presenter module provides methods for map.
 ### Content of Camera Info
 | Option | Type | Default | Description |
 | -------- | -------- | -------- | -------- |
-| projection-matrix | [Matrix](#definition-of-matrix) | -- | Projection matrix |
-| view-matrix | [Matrix](#definition-of-matrix) | -- | View matrix |
-| view-projection-matrix | [Matrix](#definition-of-matrix) | -- | View-Projection matrix |
+| projectionMatrix | [Matrix](#definition-of-matrix) | -- | Projection matrix |
+| viewMatrix | [Matrix](#definition-of-matrix) | -- | View matrix |
+| viewProjectionMatrix | [Matrix](#definition-of-matrix) | -- | View-Projection matrix |
 | position | [Coords](#definition-of-coords) | -- | Position of the camera in Physical Space |
 | vector | [Coords](#definition-of-coords) | -- | Look vector of the camera in Physical Space |
 
