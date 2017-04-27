@@ -101,7 +101,7 @@ TODO:
 | -------- | -------- |
 | textured | Textured mesh without lighting. Supported variables are: "uMV" - model view matrix(mat4). |
 | shaded | Untextured mesh with lighting only.  |
-| texturedAndShaded | Textured mesh with lighting. |
+| textured-and-shaded | Textured mesh with lighting. |
 | hit | Special shader used for meshes which can be detected by the getHitCoords method. |
 
 Supported variables for build in shaders are:
