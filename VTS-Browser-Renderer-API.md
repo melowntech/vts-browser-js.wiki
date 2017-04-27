@@ -51,15 +51,15 @@ Todo: definition of blend and stencil operation.
 | Option | Type | Default | Description |
 | -------- | -------- | -------- | -------- |
 | vertices | Float32Array | null | Sets polygon vertices. |
-| vertex-size | Number | 3 | Sets size of the vertex vector. |
+| vertexSize | Number | 3 | Sets size of the vertex vector. |
 | uvs | Float32Array | null | Sets polygon uv vertices. |
-| uv-size | Number | 2 | Sets the size of the uv vector. |
+| uvSize | Number | 2 | Sets the size of the uv vector. |
 
 ### Create Shader Options
 | Option | Type | Default | Description |
 | -------- | -------- | -------- | -------- |
-| vertex-shader | string | null | Sets vertex shader code. |
-| fragment-shader | string | null | Sets fragment shader code. |
+| vertexShader | string | null | Sets vertex shader code. |
+| fragmentShader | string | null | Sets fragment shader code. |
 
 ## Resource Removal Methods
 
@@ -93,8 +93,8 @@ TODO:
 | mesh | GPUMesh | null | Sets a mesh to be rendered. |
 | texture | GPUTexture | null | Sets a texture. |
 | shader | GPUShader/String | "textured" | Sets a shader. There is a set of named built in shaders. Supported built in shaders are: "textured", "shaded", "textured-and-shaded", "hit". |
-| shader-attributes | Object | null | All object properties and values will be applied to the shader as attributes. The attributes have the following form: "attribute" : "nameInShader". Supported attributes are "vertex", "uv", "normal". |
-| shader-variables | Object | null | All object properties and values will be applied to the shader as variables. The variables have the following form: "name" : ["variableType", value]. Supported variable types are: "floatArray", "float", "mat4", "vec2", "vec3", "vec4", "sampler". |
+| shaderAttributes | Object | null | All object properties and values will be applied to the shader as attributes. The attributes have the following form: "attribute" : "nameInShader". Supported attributes are "vertex", "uv", "normal". |
+| shaderVariables | Object | null | All object properties and values will be applied to the shader as variables. The variables have the following form: "name" : ["variableType", value]. Supported variable types are: "floatArray", "float", "mat4", "vec2", "vec3", "vec4", "sampler". |
 
 ### Build in Shaders
 | name | Description |
@@ -118,23 +118,23 @@ Supported variables for build in shaders are:
 | -------- | -------- | -------- | -------- |
 | rect | Rect | null | Sets image area. Rect is defined as [left, top, width, height] in screen pixels. |
 | texture | GPUTexture | null | Sets the texture. |
-| texrure-rect | Rect | null |  [unimplemented] Sets texture area. Rect is defined as [left, top, width, height] in texture pixels. If this option is not defined the whole texture area will be rendered. |
+| texrureRect | Rect | null |  [unimplemented] Sets texture area. Rect is defined as [left, top, width, height] in texture pixels. If this option is not defined the whole texture area will be rendered. |
 | depth | Number | 0 | Sets depth position of the image. |
-| depth-test | false | null | Sets whether the depth buffer will be tested. |
-| write-depth | Bool | false | Sets whether depth will be written to the depth buffer. |
+| depthTest | false | null | Sets whether the depth buffer will be tested. |
+| writeDepth | Bool | false | Sets whether depth will be written to the depth buffer. |
 | blend | Bool | false | Sets whether the billboard will be blended with background. |
-| use-state | Bool | false | Sets whether the current state will be used for rendering. If state is used then options like "depth-test",  "write-depth", "blend" will be determined by the render state itself. Use of render state can speed up rendering of primitives which share the same render state. |
+| useState | Bool | false | Sets whether the current state will be used for rendering. If state is used then options like "depthTest",  "writeDepth", "blend" will be determined by the render state itself. Use of render state can speed up rendering of primitives which share the same render state. |
 
 ### Draw Billboard Options
 | Option | Type | Default | Description |
 | -------- | -------- | -------- | -------- |
 | mvp | [Matrix](#definition-of-matrix) | null | Sets the Model-View-Projection matrix. |
 | texture | GPUTexture | null | Sets the texture. |
-| texrure-rect | Rect | null |  [unsupported] Sets texture area. Rect is defined as [left, top, width, height] in texture pixels. If this option is not defined the whole texture area will be rendered. |
-| depth-test | false | null | Sets whether the depth buffer will be tested. |
-| write-depth | Bool | false | Sets whether the depth will be written to the depth buffer. |
+| texrureRect | Rect | null |  [unsupported] Sets texture area. Rect is defined as [left, top, width, height] in texture pixels. If this option is not defined the whole texture area will be rendered. |
+| depthTest | false | null | Sets whether the depth buffer will be tested. |
+| writeDepth | Bool | false | Sets whether the depth will be written to the depth buffer. |
 | blend | Bool | false | Sets whether the billboard will be blended with background. |
-| use-state | Bool | false | Sets whether the current state will be used for rendering. If state is used then options like "depth-test",  "write-depth", "blend" will be determined by the render state itself. Use of render state can speed up rendering of primitives which share same render state. |
+| useState | Bool | false | Sets whether the current state will be used for rendering. If state is used then options like "depthTest",  "writeDepth", "blend" will be determined by the render state itself. Use of render state can speed up rendering of primitives which share same render state. |
 
 ### Draw Line String Options
 | Option | Type | Default | Description |
@@ -142,10 +142,10 @@ Supported variables for build in shaders are:
 | points | Array of Point2D | null | Array of line points where point is defined as [left, top]. |
 | color | RGBA | [255,255,255,255] | Color of the line. |
 | size | Number | null | Width of the line in pixels. |
-| depth-test | false | null | Sets whether the depth buffer will be tested |
-| write-depth | Bool | false | Sets whether the depth will be written to the depth buffer. |
+| depthTest | false | null | Sets whether the depth buffer will be tested |
+| writeDepth | Bool | false | Sets whether the depth will be written to the depth buffer. |
 | blend | Bool | false | Sets whether the line will be blended with background. |
-| use-state | Bool | false | Sets whether the current state will be used for rendering. If state is used then options like "depth-test",  "write-depth", "blend" will be determined by the render state itself. Use of render state can speed up rendering of primitives which share same render state. |
+| useState | Bool | false | Sets whether the current state will be used for rendering. If state is used then options like "depthTest",  "writeDepth", "blend" will be determined by the render state itself. Use of render state can speed up rendering of primitives which share same render state. |
 
 ### Canvas Methods
 | Method | Returns | Description |
