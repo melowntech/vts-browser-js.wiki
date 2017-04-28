@@ -22,10 +22,10 @@ Example showing how to add line and point features on the surface with map brows
 In this example, user can mark point on surface using mouse click.
 
 ## [Meshes](https://jsfiddle.net/gzcbco1m/)
-In this demo we demonstrate, how to place custom polygon meshes (with texture) on the terain surface.
+`Live demo is not available yet yet` In this demo we demonstrate, how to place custom polygon meshes (with texture) on the terain surface.
 
 ## [Meshes- hit](https://jsfiddle.net/1dLug0gp/)
-In this demo demonstrates, how to implemnt hit test for custom polygon meshes.
+`Live demo is not available yet yet` In this demo demonstrates, how to implement hit test for custom polygon meshes.
 
 
 
