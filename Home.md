@@ -20,3 +20,6 @@ The VTS Browser JS provides two interfaces VTS Browser API and VTS Browser Core 
  * [Renderer](VTS-Browser-Renderer-API)
  * [Utility](VTS-Browser-Utility-API)
 
+## VTS File Formats
+ * [Geodata](VTS-Geodata-Format)
+
