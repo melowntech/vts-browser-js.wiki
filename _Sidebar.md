@@ -12,3 +12,6 @@
  * [Map](VTS-Browser-Map-API)
  * [Renderer](VTS-Browser-Renderer-API)
  * [Utility](VTS-Browser-Utility-API)
+
+#### VTS File Formats
+ * [Geodata](VTS-Geodata-Format)
