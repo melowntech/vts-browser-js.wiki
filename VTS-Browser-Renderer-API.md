@@ -120,6 +120,7 @@ Supported variables for build in shaders are:
 | texture | GPUTexture | null | Sets the texture. |
 | texrureRect | Rect | null |  [unimplemented] Sets texture area. Rect is defined as [left, top, width, height] in texture pixels. If this option is not defined the whole texture area will be rendered. |
 | depth | Number | 0 | Sets depth position of the image. |
+| depthOffset | [DepthOffset](#definition-of-depthoffset) | null | Sets depth buffer tolerance. |
 | depthTest | false | null | Sets whether the depth buffer will be tested. |
 | writeDepth | Bool | false | Sets whether depth will be written to the depth buffer. |
 | blend | Bool | false | Sets whether the billboard will be blended with background. |
@@ -131,6 +132,7 @@ Supported variables for build in shaders are:
 | mvp | [Matrix](#definition-of-matrix) | null | Sets the Model-View-Projection matrix. |
 | texture | GPUTexture | null | Sets the texture. |
 | texrureRect | Rect | null |  [unsupported] Sets texture area. Rect is defined as [left, top, width, height] in texture pixels. If this option is not defined the whole texture area will be rendered. |
+| depthOffset | [DepthOffset](#definition-of-depthoffset) | null | Sets depth buffer tolerance. |
 | depthTest | false | null | Sets whether the depth buffer will be tested. |
 | writeDepth | Bool | false | Sets whether the depth will be written to the depth buffer. |
 | blend | Bool | false | Sets whether the billboard will be blended with background. |
@@ -142,6 +144,7 @@ Supported variables for build in shaders are:
 | points | Array of Point2D | null | Array of line points where point is defined as [left, top]. |
 | color | RGBA | [255,255,255,255] | Color of the line. |
 | size | Number | null | Width of the line in pixels. |
+| depthOffset | [DepthOffset](#definition-of-depthoffset) | null | Sets depth buffer tolerance. |
 | depthTest | false | null | Sets whether the depth buffer will be tested |
 | writeDepth | Bool | false | Sets whether the depth will be written to the depth buffer. |
 | blend | Bool | false | Sets whether the line will be blended with background. |
@@ -158,3 +161,6 @@ The coords is an array of the following values [Number x,Number y,Number z].
 
 ### Definition of Matrix
 The 4x4 row major matrix (array of 16 numbers).
+
+### Definition of DepthOffset
+The array of 3 numbers representing [globalFactor, distanceFactor, tiltFactor]. Default value is [0,0,0]. When all three number are zeros then resulting depth is not affected. Negative values means that feature will be closer to camera. Positive values move feature farther from the camera.
