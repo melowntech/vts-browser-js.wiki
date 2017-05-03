@@ -18,13 +18,13 @@ This example demonstrates how to show or hide geodata on the map.
 ## [Lines and images](https://jsfiddle.net/bh2L4feh/)
 Example showing how to add line and point features on the surface with map browser capabilities.
 
-## [Hit surface](https://jsfiddle.net/v3u5conu/1/)
+## [Hit surface](https://jsfiddle.net/p01sbgLz/)
 In this example, user can mark point on surface using mouse click.
 
 ## [Meshes](https://jsfiddle.net/gzcbco1m/)
 In this demo we demonstrate, how to place custom polygon meshes (with texture) on the terain surface.
 
-## [Meshes- hit](https://jsfiddle.net/1dLug0gp/)
+## [Meshes- hit](https://jsfiddle.net/8swxtje6/)
 In this demo demonstrates, how to implement hit test for custom polygon meshes.
 
 
