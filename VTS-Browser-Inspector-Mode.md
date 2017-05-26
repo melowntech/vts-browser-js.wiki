@@ -9,14 +9,10 @@ VTS Browser allows you to enable inspector mode which provides more information 
  * **Shift+V** - Show map view panel
  * **Shift+W** - Display wireframe
  * **Shift+F** - Display flat shaded
- * **Shift+X** - Switch fog mode
  * **Shift+L** - Display terrain scan
    * **Num Plus**   - Increase terrain scan LOD
    * **Num Minus**   - Decrease terrain scan LOD
    * **Num Multiply**   - Set terrain scan LOD automatically
-
- * **Shift+O** - Switch orthographics projection
- * **Shift+E** - Switch view mode obj/subj
  * **Shift+B** - Display bounding boxes. Once bounding boxes are displayed then following keyboard 
 shortcuts will be available:
    * **L** - Display LODs
@@ -28,8 +24,14 @@ shortcuts will be available:
    * **D** - Display Distance, Perceived texel size, Node texel size
    * **S** - Display surfaces
    * **B** - Display bound layers
+   * **N** - Display metanode information
    * **C** - Display credits
    * **T** - Display internal texture size
+ * **Shift+X** - Switch fog mode
+ * **Shift+M** - Suspend map loader
+ * **Shift+H** - Display grid
+ * **Shift+O** - Switch orthographics projection
+ * **Shift+Q** - Switch view mode obj/subj
 
 ## Tricks which works without Inspector Mode
 * **Ctrl+Alt+Shift+MouseWheel** - Change FOV
