@@ -296,6 +296,12 @@ Icon = [string bitmapId,         # id of bitmap stored in bitmaps structure
 ```
 
 ```javascript
+LineTexture = [string bitmapId,  # id of bitmap stored in bitmaps structure
+               uint top,         # vertical texture offset in pixels
+               uint height]      # vertical texture size in pixels
+```
+
+```javascript
 RenderPass = [int zIndex, string layerId]
 ```
 
@@ -311,7 +317,16 @@ Stick = [double maxHeight, double minHeight, double width, uint8 red, uint8 gree
 
 ```javascript
 LineStyle = enum {               # enum value represented by string
-    solid
+    solid,
+    textured
+}
+```
+
+```javascript
+Units = enum {               # enum value represented by string
+    pixels,
+    meters,
+    ratio
 }
 ```
 
@@ -348,86 +363,96 @@ All layers properties are optional. If property is not defined then default valu
 
 ```javascript
 Layer = {
-   filter : FilterCondition      # see section about filters conditions
-                                   (default = null)
-   inherit : string              # id of style from which will be properties
-                                   inherited (default = "")
+   filter : FilterCondition          # see section about filters conditions
+                                       (default = null)
+   inherit : string                  # id of style from which will be properties
+                                       inherited (default = "")
 
-   line : bool                   # draw line feature (default = false)
-   line-flat : bool              # sets whether line will have uniform width or
-                                   will have flat shape (default = false)
-   line-width : double           # width of line in meters (flat line) or in
-                                   pixels (default = 1)
-   line-style : LineStyle        # (default = "solid") 
-   line-color : RGBA             # (default = [255,255,255,255])
+   line : bool                       # draw line feature (default = false)
+   line-flat : bool                  # sets whether line will have uniform width or
+                                       will have flat shape (default = false)
+   line-width : double               # width of line in meters (flat line) or in
+                                       pixels (default = 1)
+   line-width-units : Units          # for line-flat == false are supported units "pixels"
+                                     #    and "ratio". The "ratio" means ratio of
+                                     #    screenHeight (default = "pixels") 
+                                     # for line-flat == true are supported units "meters"
+                                     #    and "ratio". The "ratio" means ratio of
+                                     #    viewExtent (default = "meters") 
+   line-style : LineStyle            # (default = "solid") 
+   line-style-texture : LineTexture  # sets which texture will be used textured lines
+   line-style-background : RGBA      # sets color for transparent parts of textured
+                                     # lines (default = [0,0,0,0])
+                                     # (default = null)
+   line-color : RGBA                 # (default = [255,255,255,255])
 
-   line-label : bool             # draw line label, line labels can be used only
-                                   for flat lines (default = false)
-   line-label-color : RGBA       # (default = [255,255,255,255])
-   line-label-source : string    # name of feature property from which will be
-                                   label text used (default = "$name")
-   line-label-size : double      # font size in meters (default = 1)
-   line-label-offset : double    # offset of label from center of line
-                                   (default = 0)
-   point : bool                  # draw point (default = false)
-   point-flat : bool             # sets whether point will have uniform shape or
-                                   will have flat shape (default = false)
-   point-radius: double          # radius of point in meters(flat point) or in
-                                   pixels (default = 1)
-   point-style: PointStyle       # (default = "solid") 
-   point-color : RGBA            # (default = [255,255,255,255])
+   line-label : bool                 # draw line label, line labels can be used only
+                                       for flat lines (default = false)
+   line-label-color : RGBA           # (default = [255,255,255,255])
+   line-label-source : string        # name of feature property from which will be
+                                       label text used (default = "$name")
+   line-label-size : double          # font size in meters (default = 1)
+   line-label-offset : double        # offset of label from center of line
+                                       (default = 0)
+   point : bool                      # draw point (default = false)
+   point-flat : bool                 # sets whether point will have uniform shape or
+                                       will have flat shape (default = false)
+   point-radius: double              # radius of point in meters(flat point) or in
+                                       pixels (default = 1)
+   point-style: PointStyle           # (default = "solid") 
+   point-color : RGBA                # (default = [255,255,255,255])
 
-   icon : bool                   # draw icon (default = false)
-   icon-source : Icon            # sets which icon will be drawn (default = null)
-   icon-scale : double           # (default = 1)
-   icon-offset : Vec2            # offset in pixels (default = [0,0])
-   icon-origin : Origin          # (default = "bottom-center")
-   icon-stick : Stick            # applies stick to the icon
-                                  (default = [0,0,0,255,255,255])
+   icon : bool                       # draw icon (default = false)
+   icon-source : Icon                # sets which icon will be drawn (default = null)
+   icon-scale : double               # (default = 1)
+   icon-offset : Vec2                # offset in pixels (default = [0,0])
+   icon-origin : Origin              # (default = "bottom-center")
+   icon-stick : Stick                # applies stick to the icon
+                                       (default = [0,0,0,255,255,255])
 
-   label : bool                  # draw label (default = false)
-   label-source : string         # name of feature property from which will be
-                                   label text used (default = "$name")
-   label-size : double           # font size in pixels (default = 10)
-   label-offset : Vec2           # offset in pixels (default = [0,0])
-   label-origin : Origin         # (default = "bottom-center")
-   label-align : TextAlign       # (default = "center")
-   label-width : double          # sets width at which text will be wrapped
-                                   (default = 200)
-   label-stick : Stick           # applies stick to the label
-                                  (default = [0,0,0,255,255,255])
+   label : bool                      # draw label (default = false)
+   label-source : string             # name of feature property from which will be
+                                       label text used (default = "$name")
+   label-size : double               # font size in pixels (default = 10)
+   label-offset : Vec2               # offset in pixels (default = [0,0])
+   label-origin : Origin             # (default = "bottom-center")
+   label-align : TextAlign           # (default = "center")
+   label-width : double              # sets width at which text will be wrapped
+                                       (default = 200)
+   label-stick : Stick               # applies stick to the label
+                                       (default = [0,0,0,255,255,255])
 
-   polygon : bool                # draw polygon (default = false)
-   polygon-surface-color : RGBA  # color of polygon surface
-                                   (default = [255,255,255,255])
-   polygon-border : bool         # draw polygon border (default = false)
-   polygon-border-style : LineStyle # (default = "solid") 
-   polygon-border-width : double # width of polygon border line in pixels
-                                   (default = 1)
-   polygon-border-color : RGBA   # color of polygon border line
-                                   (default = [255,255,255,255])
+   polygon : bool                    # draw polygon (default = false)
+   polygon-surface-color : RGBA      # color of polygon surface
+                                       (default = [255,255,255,255])
+   polygon-border : bool             # draw polygon border (default = false)
+   polygon-border-style : LineStyle  # (default = "solid") 
+   polygon-border-width : double     # width of polygon border line in pixels
+                                       (default = 1)
+   polygon-border-color : RGBA       # color of polygon border line
+                                       (default = [255,255,255,255])
 
 
 
-   z-index : int                 # sets render order, range from -255 to 255
-                                   (default = 0)
-   zbuffer-offset : DepthOffset  # sets zbuffer offset of rendered feature
-                                   (default = [1,1,1])
-   hover-event : bool            # enables hover events (default = false)
-   hover-layer : string          # enables change of layer when hover event
-                                   occurs (default = "")
-   click-event : bool            # enables click events (default = false)
+   z-index : int                     # sets render order, range from -255 to 255
+                                       (default = 0)
+   zbuffer-offset : DepthOffset      # sets zbuffer offset of rendered feature
+                                       (default = [1,1,1])
+   hover-event : bool                # enables hover events (default = false)
+   hover-layer : string              # enables change of layer when hover event
+                                       occurs (default = "")
+   click-event : bool                # enables click events (default = false)
 
-   visible : bool                # sets whether feature will be visible
-                                   (default = true)
-   visibility : double           # set from which distance will be feature
-                                   visible. Zero value means no visibility
-                                   check. (default = 0)
+   visible : bool                    # sets whether feature will be visible
+                                       (default = true)
+   visibility : double               # set from which distance will be feature
+                                       visible. Zero value means no visibility
+                                       check. (default = 0)
 
-   next-pass : [RenderPass]      # feature can be rendered multiple times with
-                                   different layers. The z-index value in
-                                   RenderPass structure overwrites z-index value
-                                   in referred layer. (default = null)
+   next-pass : [RenderPass]          # feature can be rendered multiple times with
+                                       different layers. The z-index value in
+                                       RenderPass structure overwrites z-index value
+                                       in referred layer. (default = null)
 }
 ```
 
