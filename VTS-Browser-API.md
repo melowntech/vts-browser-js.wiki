@@ -149,7 +149,7 @@ var browser = vts.browser('map-div', {
     map: "https://cdn.melown.com/mario/store/melown2015/map-config/melown/Bentky-nad-Jizerou/mapConfig.json"
 });
 
-browser.on("map-loaded" : (function(){
+browser.on("map-loaded", (function(){
     var map = browser.map;
     map.setPosition(["obj",14.82554328875602,50.29168884599104,"float",0,106,-47,0,219,55]);  
     map.setView({
