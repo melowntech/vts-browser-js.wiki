@@ -442,7 +442,9 @@ Layer = {
    hover-layer : string              # enables change of layer when hover event
                                        occurs (default = "")
    click-event : bool                # enables click events (default = false)
-
+   advanced-hit : bool               # when advanced hit s enabled then hover and
+                                     # click events report which inner element of
+                                     # the feature is interacted
    visible : bool                    # sets whether feature will be visible
                                        (default = true)
    visibility : double               # set from which distance will be feature
