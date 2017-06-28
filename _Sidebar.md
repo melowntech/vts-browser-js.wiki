@@ -4,7 +4,6 @@
  * [Renderer](VTS-Browser-Renderer-API)
  * [Autopilot](VTS-Browser-Autopilot-API)
  * [UI](VTS-Browser-UI-API)
- * [Presenter](VTS-Browser-Presenter-API)
  * [Utility](VTS-Browser-Utility-API)
 
 #### VTS Browser Core API
