@@ -314,7 +314,7 @@ Stick = [double maxHeight, double minHeight, double width, uint8 red, uint8 gree
 ```
 
 ```javascript
-Margin = [double horizontalMargin, double verticalMargin]
+Margin = [double horizontalMargin, double verticalMargin] # margin values are in pixels
 ```
 
 ### Classification structures
@@ -426,7 +426,7 @@ Layer = {
    label-stick : Stick               # applies stick to the label
                                        (default = [0,0,0,255,255,255])
    label-no-overlap : bool           # prevents overlapping labels by hiding labels
-                                       are rendered later (default = true)
+                                       which are rendered later (default = true)
    label-no-overlap-margin : Margin  # sets margin around label
                                        (default = [5,5])
 
