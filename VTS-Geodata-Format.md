@@ -313,6 +313,10 @@ DepthOffset = [double globalFactor, double distanceFactor, double tiltFactor]
 Stick = [double maxHeight, double minHeight, double width, uint8 red, uint8 green, uint8 blue]
 ```
 
+```javascript
+Margin = [double horizontalMargin, double verticalMargin]
+```
+
 ### Classification structures
 
 ```javascript
@@ -421,6 +425,10 @@ Layer = {
                                        (default = 200)
    label-stick : Stick               # applies stick to the label
                                        (default = [0,0,0,255,255,255])
+   label-no-overlap : bool           # prevents overlapping labels by hiding labels
+                                       are rendered later (default = true)
+   label-no-overlap-margin : Margin  # sets margin around label
+                                       (default = [5,5])
 
    polygon : bool                    # draw polygon (default = false)
    polygon-surface-color : RGBA      # color of polygon surface
