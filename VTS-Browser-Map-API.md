@@ -127,7 +127,7 @@ The following method creates geodata object which provides methods for adding ve
 | addLineString( Array of [Coords](#definition-of-coords) line, &lt;Object&gt; properties, &lt;String&gt; id, &lt;String&gt; srs) | this | Adds point array feature. |
 | addLineStringArray( Array of Array of [Coords](#definition-of-coords) lines, &lt;Object&gt; properties, &lt;String&gt; id, &lt;String&gt; srs) | this | Adds line array feature. |
 | makeGeodata( &lt;Number&gt; resolution) | [GeodataJSON](../VTS-Geodata-Format) | Returns geodata object in interchangeable form. Resolution parameter is optional and represents maximum quantization range for features coordinates. |
-| makeFreeLayer(&lt;Object&gt; style, &lt;Number&gt; resolution) | &lt;FreeLayer&lt; | Returns free layer definition. Resolution parameter is optional and represents maximum quantization range for features coordinates. |
+| makeFreeLayer(&lt;Object&gt; style, &lt;Number&gt; resolution) | &lt;FreeLayer&gt; | Returns free layer definition. Resolution parameter is optional and represents maximum quantization range for features coordinates. |
 
 ## Remaining Map Related Methods
 | Method | Returns | Description |
