@@ -26,6 +26,7 @@ This VTS Browser Presenter module provides methods for map.
 | getBoundLayerInfo(&lt;String&gt; layerID) | [BoundLayer](#definition-of-boundlayer) | Returns bound layer info |
 | getFreeLayers | Array of Strings | Returns an array of supported free layers |
 | getFreeLayerInfo (&lt;String&gt; layerID) | [FreeLayer](#definition-of-freelayer) | Returns free layer info |
+| addFreeLayer (<[FreeLayer](#definition-of-freelayer)> layer) | this | Adds free layer to the map |
 | getSurfaces | Array of Strings | Returns an array of supported surfaces |
 | getSurfaceInfo(&lt;String&gt; surfaceID) | [Surface](#definition-of-surface) | Returns surface info |
 | getReferenceFrame() | [ReferenceFrame](#definition-of-referenceframe) | Returns an object with reference frame information |
@@ -124,10 +125,10 @@ The following method creates geodata object which provides methods for adding ve
 | createGroup(&lt;String&gt; id) | this | Creates group. All features added afterwards will be added to this group. |
 | addPoint( [Coords](#definition-of-coords) coords, &lt;Object&gt; properties, &lt;String&gt; id, &lt;String&gt; srs) | this | Adds point feature. |
 | addPointArray( Array of [Coords](#definition-of-coords) coords, &lt;Object&gt; properties, &lt;String&gt; id, &lt;String&gt; srs) | this | Adds point array feature. |
-| addLineString( Array of [Coords](#definition-of-coords) line, &lt;Object&gt; properties, &lt;String&gt; id, &lt;String&gt; srs) | this | Adds point array feature. |
-| addLineStringArray( Array of Array of [Coords](#definition-of-coords) lines, &lt;Object&gt; properties, &lt;String&gt; id, &lt;String&gt; srs) | this | Adds line array feature. |
+| addLineString( Array of [Coords](#definition-of-coords) line, &lt;Object&gt; properties, &lt;String&gt; id, &lt;String&gt; srs) | this | Adds line string feature. |
+| addLineStringArray( Array of Array of [Coords](#definition-of-coords) lines, &lt;Object&gt; properties, &lt;String&gt; id, &lt;String&gt; srs) | this | Adds line string array feature. |
 | makeGeodata( &lt;Number&gt; resolution) | [GeodataJSON](../VTS-Geodata-Format) | Returns geodata object in interchangeable form. Resolution parameter is optional and represents maximum quantization range for features coordinates. |
-| makeFreeLayer(&lt;Object&gt; style, &lt;Number&gt; resolution) | &lt;FreeLayer&gt; | Returns free layer definition. Resolution parameter is optional and represents maximum quantization range for features coordinates. |
+| makeFreeLayer(&lt;Object&gt; style, &lt;Number&gt; resolution) | [FreeLayer](#definition-of-freelayer) | Returns free layer definition. Resolution parameter is optional and represents maximum quantization range for features coordinates. |
 
 ## Remaining Map Related Methods
 | Method | Returns | Description |
