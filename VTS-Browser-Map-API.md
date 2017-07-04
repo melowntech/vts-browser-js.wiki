@@ -111,6 +111,24 @@ The following methods allow working with render slots. By default, the map conta
 | setRenderSlotEnabled(&lt;String&gt; id, &lt;Bool&gt; state) | this | Enables or disables a rendering slot. |
 | getRenderSlotEnabled(&lt;String&gt; id) | Bool | Returns the enable state of a rendering slot. |
 
+## Geodata Creation 
+The following method creates geodata object which provides methods for adding vector features like points or lines. By default is expected that features coordinates are in the navigation SRS, but you can define in which SRS are provided coordinates by optional SRS parameter. Once are all features defined then you can create free layer and add that layer to the map. The geodata are not very well suited for creating fluent animations but are very useful for static content and switching between various states. In case you are interested in fluent animations than you should look at [render slots](render-slots-methods). Most powerful geodata feature is that all vector features can be styled by [geodata styles](../VTS-Geodata-Format).
+
+| Method | Returns | Description |
+| -------- | -------- | -------- |
+| createGeodata() | [Geodata](#geodata-methods) | Returns Geodata object |
+
+## Geodata Methods
+| Method | Returns | Description |
+| -------- | -------- | -------- |
+| createGroup(&lt;String&gt; id) | this | Creates group. All features added afterwards will be added to this group. |
+| addPoint( [Coords](#definition-of-coords) coords, &lt;Object&gt; properties, &lt;String&gt; id, &lt;String&gt; srs) | this | Adds point feature. |
+| addPointArray( Array of [Coords](#definition-of-coords) coords, &lt;Object&gt; properties, &lt;String&gt; id, &lt;String&gt; srs) | this | Adds point array feature. |
+| addLineString( Array of [Coords](#definition-of-coords) line, &lt;Object&gt; properties, &lt;String&gt; id, &lt;String&gt; srs) | this | Adds point array feature. |
+| addLineStringArray( Array of Array of [Coords](#definition-of-coords) lines, &lt;Object&gt; properties, &lt;String&gt; id, &lt;String&gt; srs) | this | Adds line array feature. |
+| makeGeodata( &lt;Number&gt; resolution) | [GeodataJSON](../VTS-Geodata-Format) | Returns geodata object in interchangeable form. Resolution parameter is optional and represents maximum quantization range for features coordinates. |
+| makeFreeLayer(&lt;Object&gt; style, &lt;Number&gt; resolution) | &lt;FreeLayer&lt; | Returns free layer definition. Resolution parameter is optional and represents maximum quantization range for features coordinates. |
+
 ## Remaining Map Related Methods
 | Method | Returns | Description |
 | -------- | -------- | -------- |
