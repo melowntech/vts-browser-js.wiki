@@ -128,7 +128,7 @@ The following method creates geodata object which provides methods for adding ve
 | addLineString( Array of [Coords](#definition-of-coords) line, &lt;Object&gt; properties, &lt;String&gt; id, &lt;String&gt; srs) | this | Adds line string feature. |
 | addLineStringArray( Array of Array of [Coords](#definition-of-coords) lines, &lt;Object&gt; properties, &lt;String&gt; id, &lt;String&gt; srs) | this | Adds line string array feature. |
 | makeGeodata( &lt;Number&gt; resolution) | [GeodataJSON](../VTS-Geodata-Format) | Returns geodata object in interchangeable form. Resolution parameter is optional and represents maximum quantization range for features coordinates. |
-| makeFreeLayer(&lt;Object&gt; style, &lt;Number&gt; resolution) | [FreeLayer](#definition-of-freelayer) | Returns free layer definition. Resolution parameter is optional and represents maximum quantization range for features coordinates. |
+| makeFreeLayer(&lt;[GeodataStyle](../VTS-Geodata-Format#geo-layer-styles-structure)&gt; style, &lt;Number&gt; resolution) | [FreeLayer](#definition-of-freelayer) | Returns free layer definition. Resolution parameter is optional and represents maximum quantization range for features coordinates. |
 
 ## Geodata Events
 | Event | Data content | Description |
