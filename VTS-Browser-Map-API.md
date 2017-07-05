@@ -113,7 +113,7 @@ The following methods allow working with render slots. By default, the map conta
 | getRenderSlotEnabled(&lt;String&gt; id) | Bool | Returns the enable state of a rendering slot. |
 
 ## Geodata Creation 
-The following method creates geodata object which provides methods for adding vector features like points or lines. By default is expected that features coordinates are in the navigation SRS, but you can define in which SRS are provided coordinates by optional SRS parameter. Once are all features defined then you can create free layer and add that layer to the map. The geodata are not very well suited for creating fluent animations but are very useful for static content and switching between various states. In case you are interested in fluent animations than you should look at [render slots](render-slots-methods). Most powerful geodata feature is that all vector features can be styled by [geodata styles](../VTS-Geodata-Format).
+The following method creates geodata object which provides methods for adding vector features like points or lines. The geodata are based on [geodata file format](../VTS-Geodata-Format). You can understand it a way that this javascript object builds internally geodata file based on your provided inputs. Each vector feature can be equipped by its id and properties. This id and properties can be returned by related events (geo-feature-click, geo-feature-hover, ..) or processed by geodata styles. Most powerful geodata feature is that all vector features can be styled by the [geodata styles](../VTS-Geodata-Format#geo-layer-styles-structure). You can think of it as a CSS styles for the vector features. By default is expected that features coordinates are in the navigation SRS, but you can define in which SRS are provided coordinates by optional SRS parameter. Once are all features defined then you can create free layer and add that layer to the map. The geodata are not very well suited for creating fluent animations but are very useful for static content and switching between various states. In case you are interested in fluent animations than you should look at [render slots](render-slots-methods). 
 
 | Method | Returns | Description |
 | -------- | -------- | -------- |
@@ -129,6 +129,14 @@ The following method creates geodata object which provides methods for adding ve
 | addLineStringArray( Array of Array of [Coords](#definition-of-coords) lines, &lt;Object&gt; properties, &lt;String&gt; id, &lt;String&gt; srs) | this | Adds line string array feature. |
 | makeGeodata( &lt;Number&gt; resolution) | [GeodataJSON](../VTS-Geodata-Format) | Returns geodata object in interchangeable form. Resolution parameter is optional and represents maximum quantization range for features coordinates. |
 | makeFreeLayer(&lt;Object&gt; style, &lt;Number&gt; resolution) | [FreeLayer](#definition-of-freelayer) | Returns free layer definition. Resolution parameter is optional and represents maximum quantization range for features coordinates. |
+
+## Geodata Events
+| Event | Data content | Description |
+| -------- | -------- | -------- |
+| geo-feature-click | featureInfo | Called once user clicks on the feature. This event is generated only when feature layer style has property 'click-event : true'  |
+| geo-feature-hover | featureInfo  | Called once user hovers over the feature. This event is generated only when feature layer style has property 'hover-event : true' |
+| geo-feature-enter | featureInfo  | Called once user starts hovering over the feature. This event is generated only when feature layer style has property 'hover-event : true' |
+| geo-feature-leave | featureInfo  | Called once user finishes hovering over the feature. This event is generated only when feature layer style has property 'hover-event : true' |
 
 ## Remaining Map Related Methods
 | Method | Returns | Description |
