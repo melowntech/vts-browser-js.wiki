@@ -26,7 +26,8 @@ This VTS Browser Presenter module provides methods for map.
 | getBoundLayerInfo(&lt;String&gt; layerID) | [BoundLayer](#definition-of-boundlayer) | Returns bound layer info |
 | getFreeLayers | Array of Strings | Returns an array of supported free layers |
 | getFreeLayerInfo (&lt;String&gt; layerID) | [FreeLayer](#definition-of-freelayer) | Returns free layer info |
-| addFreeLayer (<[FreeLayer](#definition-of-freelayer)> layer) | this | Adds free layer to the map |
+| addFreeLayer (&lt;String&gt; layerID, <[FreeLayer](#definition-of-freelayer)> layer) | this | Adds free layer to the map |
+| removeFreeLayer (&lt;String&gt; layerID) | this | Removes free layer from the map |
 | getSurfaces | Array of Strings | Returns an array of supported surfaces |
 | getSurfaceInfo(&lt;String&gt; surfaceID) | [Surface](#definition-of-surface) | Returns surface info |
 | getReferenceFrame() | [ReferenceFrame](#definition-of-referenceframe) | Returns an object with reference frame information |
