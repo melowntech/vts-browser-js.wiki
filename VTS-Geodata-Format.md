@@ -456,8 +456,20 @@ Layer = {
    visible : bool                    # sets whether feature will be visible
                                        (default = true)
    visibility : double               # set from which distance will be feature
-                                       visible. Zero value means no visibility
-                                       check. (default = 0)
+                                       visible. Null value means no visibility
+                                       check. (default = null)
+   visibility-abs : Vec2             # Sets local view extents value range [min,max]
+                                       in which is feature visible. You can imagine
+                                       local view extent as a distance from the camera
+                                       in meters (default = null)
+   visibility-rel : Vec4             # Sets view extents value range in which is
+                                       feature visible. In this case you can imagine
+                                       view extent as a value >= 0. Where 1 means that
+                                       displayed feature is as large as screen (vertically).
+                                       Size of the feature in the real world is defined
+                                       by its radius (meters). Used form: [radius,
+                                       radiusMultiplicator, minViewExtent, maxVieExtent]
+                                       (default = null)
 
    next-pass : [RenderPass]          # feature can be rendered multiple times with
                                        different layers. The z-index value in
@@ -468,9 +480,26 @@ Layer = {
 
 ### Filters
 
-TODO:
+The filters decides which feature will be rendered by style layer. Each style layer goes through all features and these features for which filter result positive are rendered with that style layer. Supported filter are:
 
-This is going to be be similar [to](https://www.mapbox.com/mapbox-gl-style-spec/#types-filter)
+```
+["==", value1, value2]       # value1 == value1
+["!=", value1, value2]       # value1 == value1
+[">", value1, value2]       # value1 == value1
+["<", value1, value2]       # value1 == value1
+[">=", value1, value2]       # value1 == value1
+["<=", value1, value2]       # value1 == value1
+
+["has", value]               # value exists
+["!has", value]              # value not exists
+
+["in", key, value1, value2, .. ]    # key is present in values
+["!in", key, value1, value2, .. ]   # key is not present in values
+
+["all", filter1, filter2, ... ]     # all filters are positive
+["any", filter1, filter2, ... ]     # any filter is positive
+["none", filter1, filter2, ... ]    # none of filters is positive
+```
 
 If layer is rendered by multi-pass mechanism then layer filter is ignored. There is special filter value !["skip"], which designates that layer will be only processed in mutipass render or in case that layer is referred by hover or click event.
 
@@ -499,7 +528,7 @@ or can use property of !PointArray or !LineString object:
     "property" : "$name-of-property"
 ```
 
-or can use function which determines value by LOD.
+or can use function.
 
 #### String values can be composed from several sources 
 You can include properties, constants or function values (see more about functions below) into the string. 
@@ -517,49 +546,39 @@ Example of included function values:
 
 #### Functions
 
-#### Min function:
-Sets minimum value from provided array.
+#### Math functions with one parameter:
+Supported function are: 'sgn', 'sin', 'cos', 'tan', 'asin', 'acos', 'atan', 'sqrt', 'abs', 'deg2rad', 'rad2deg'
+
+```javascript
+Example:
+"property" : { "abs" : "$someProperty" }  
+```
+
+#### Math functions with two parameters:
+Supported function are: 'add', 'sub', 'mul', 'div', 'pow', 'atan2'
+
+```javascript
+Example:
+"property" : { "add" : ["$someProperty", "@someConstant"] }  
+```
+
+#### Min, Max functions:
+Sets minimum or maximum value from provided array.
 
 ```javascript
 "property" : { "min" : [value1, value2, ...] }
 
 Example:
-"property" : { "min" : [20, $someProperty, $someConstant] }  
+"property" : { "min" : [20, "$someProperty", "$someProperty2"] }  
 ```
 
-#### Max function:
-Sets maximum value from provided array.
+#### String functions:
+Supported function are: 'strlen', 'lowercase', 'uppercase', 'capitalize'
 
 ```javascript
-"property" : { "min" : [value1, value2, ...] }
-
 Example:
-"property" : { "max" : [20, $someProperty, $someConstant] }  
+"property" : { "lowercase" : $someProperty }  
 ```
-
-#### Abs function:
-Sets absolute value from provided value.
-
-```javascript
-"property" : { "abs" : value1 }
-
-Example:
-"property" : { "abs" : $someProperty }  
-```
-
-#### Strlen function:
-Sets string length of provided value.
-
-```javascript
-"property" : { "strlen" : value1 }
-
-Example:
-"property" : { "strlen" : $someProperty }  
-```
-
-#### Lowercase function:
-#### Uppercase function:
-#### Capitalize function:
 
 #### Function working with LOD values
  * '''discrete''', '''linear''' - An array of LOD and value pairs. In case of '''discrete''' function is nearest LOD value pair searched for required LOD. In case of '''linear''' function is value for required LOD obtained by linear interpolation of two nearest LOD value pairs. The value can be a number, boolean or color. If LOD is outside defined boundaries then value of nearest boundary is used. The LOD and value pairs have to be sorted by LOD values in ascending order.
