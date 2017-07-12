@@ -11,7 +11,6 @@ The VTS Browser JS provides two interfaces VTS Browser API and VTS Browser Core 
  * [Renderer](VTS-Browser-Renderer-API)
  * [Autopilot](VTS-Browser-Autopilot-API)
  * [UI](VTS-Browser-UI-API)
- * [Presenter](VTS-Browser-Presenter-API)
  * [Utility](VTS-Browser-Utility-API)
 
 ## VTS Browser Core API
