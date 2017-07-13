@@ -572,6 +572,17 @@ Example:
 "property" : { "min" : [20, "$someProperty", "$someProperty2"] }  
 ```
 
+#### Conditional functions:
+Sets property value based on result of condition. The condition expression has same syntax as filters.
+
+```javascript
+"property" : { "if" : [condition, valueWhenTrue, valueWhenFalse] }
+
+Example:
+"property" : { "if" : [["$has", "$someProperty"], true, false] }  
+```
+
+
 #### String functions:
 Supported function are: 'strlen', 'lowercase', 'uppercase', 'capitalize'
 
