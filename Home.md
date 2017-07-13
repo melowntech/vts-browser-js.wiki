@@ -22,3 +22,5 @@ The VTS Browser JS provides two interfaces VTS Browser API and VTS Browser Core 
 ## VTS File Formats
  * [Geodata](VTS-Geodata-Format)
 
+## Examples
+ * [Live examples in JSFiddle](https://github.com/Melown/vts-browser-js/wiki/Examples)
