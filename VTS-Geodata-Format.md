@@ -579,7 +579,7 @@ Sets property value based on result of condition. The condition expression has s
 "property" : { "if" : [condition, valueWhenTrue, valueWhenFalse] }
 
 Example:
-"property" : { "if" : [["$has", "$someProperty"], true, false] }  
+"property" : { "if" : [["has", "$someProperty"], true, false] }  
 ```
 
 
