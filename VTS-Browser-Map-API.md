@@ -133,6 +133,8 @@ The following method creates geodata object which provides methods for adding ve
 | makeFreeLayer(&lt;[GeodataStyle](../VTS-Geodata-Format#geo-layer-styles-structure)&gt; style, &lt;Number&gt; resolution) | [FreeLayer](#definition-of-freelayer) | Returns free layer definition. Resolution parameter is optional and represents maximum quantization range for features coordinates. |
 
 ## Geodata Events
+It is important to note that following events are generated only when 'click' an 'hover' methods called. More about these methods can be found [there](#remaining-map-related-methods).
+
 | Event | Data content | Description |
 | -------- | -------- | -------- |
 | geo-feature-click | featureInfo | Called once user clicks on the feature. This event is generated only when feature layer style has property 'click-event : true'  |
@@ -143,6 +145,8 @@ The following method creates geodata object which provides methods for adding ve
 ## Remaining Map Related Methods
 | Method | Returns | Description |
 | -------- | -------- | -------- |
+| click(&lt;Number&gt; screenX, &lt;Number&gt; screenY, &lt;Object&gt; state) | null | Tells the map to process click events on provided coordinates. The 'state' is optional variable which is returned with 'geo-feature-click' event. |
+| hover(&lt;Number&gt; screenX, &lt;Number&gt; screenY, &lt;Bool&gt; persistent, &lt;Object&gt; state) | null | Tells the map to process hover events on provided coordinates. The 'persistent' option means that hover is processed internally on provided coordinates until is set differently. The 'state' is optional variable which is returned with 'geo-feature-hover', geo-feature-leave', geo-feature-enter' events. |
 | redraw() | null | Forces the map to redraw. |
 | setLoaderSuspended(&lt;Bool&gt; state) | this | Temporarily stops map loader activity or enables it again. |
 | getLoaderSuspended() | Bool | Returns the map loader suspend status. |
