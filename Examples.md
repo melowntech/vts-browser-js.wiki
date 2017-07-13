@@ -28,8 +28,9 @@ In this demo we demonstrate, how to place custom polygon meshes (with texture) o
 In this demo demonstrates, how to implement hit test for custom polygon meshes.
 
 ### [Geodata - Basic](https://jsfiddle.net/x0ddatzx/)
-Expample showing how to create geodata with styled features.
+This Example is showing how to create geodata with styled features.
 
-
+### [Geodata with dynamic render](https://jsfiddle.net/4w6zcb1L/)
+This example is showing how to combine geodata with dynamically rendered features.
 
 
