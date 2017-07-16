@@ -129,6 +129,7 @@ The following method creates geodata object which provides methods for adding ve
 | addLineString( Array of [Coords](#definition-of-coords) line, &lt;String&gt; heightMode, &lt;Object&gt; properties, &lt;String&gt; id, &lt;String&gt; srs) | this | Adds line string feature. |
 | addLineStringArray( Array of Array of [Coords](#definition-of-coords) lines, &lt;String&gt; heightMode, &lt;Object&gt; properties, &lt;String&gt; id, &lt;String&gt; srs) | this | Adds line string array feature. |
 | processHeights(&lt;String&gt; heightSource, &lt;Number&gt; precision/lod, &lt;Function&gt; onProcessed) | null | This function converts all 'float' heights to 'fix' heigths. Once is conversion complete then onProcessed callback is called. Possible hegithSource values are: 'heightmap-by-precision', 'node-by-precision', 'heightmap-by-lod', 'node-by-lod'. Precision means size of sample in heightmap or metanode. Precision value is in meters. |
+| extractGeometry( &lt;String&gt; featureId) | [GedataGeometry](#geodata-geometry) | Returns geodata geomerty object. This object can be use for accessing information about feature geometry. |
 | makeGeodata( &lt;Number&gt; resolution) | [VTSGeodataJSON](../VTS-Geodata-Format) | Returns geodata object in interchangeable form. Resolution parameter is optional and represents maximum quantization range for features coordinates. |
 | makeFreeLayer(&lt;[GeodataStyle](../VTS-Geodata-Format#geo-layer-styles-structure)&gt; style, &lt;Number&gt; resolution) | [FreeLayer](#definition-of-freelayer) | Returns free layer definition. Resolution parameter is optional and represents maximum quantization range for features coordinates. |
 
@@ -141,6 +142,21 @@ It is important to note that following events are generated only when 'click' an
 | geo-feature-hover | featureInfo  | Called once user hovers over the feature. This event is generated only when feature layer style has property 'hover-event : true' |
 | geo-feature-enter | featureInfo  | Called once user starts hovering over the feature. This event is generated only when feature layer style has property 'hover-event : true' |
 | geo-feature-leave | featureInfo  | Called once user finishes hovering over the feature. This event is generated only when feature layer style has property 'hover-event : true' |
+
+## Geodata Geometry
+This object is used for accessing information about geodata feature geometry. 
+
+| Method | Returns | Description |
+| -------- | -------- | -------- |
+| getType() | String | Returns type of the geometry. Possible value are: 'point', 'line''. |
+| getElements(&lt;Number&gt; pathIndex) | Number | Returns number of the geometry elements (line segment, poines). |
+| getRelationToCanvasPoint(&lt;Number&gt; elementIndex, &lt;Number&gt; screenX, &lt;Number&gt; screenY) | Object | Returns information about relation of screen coordinates (e.g. cursor) and geometry element.  |
+| getPathElement(&lt;Number&gt; elementIndex, &lt;Number&gt; pathIndex) | Coords/[Coords,Coords] | Returns geomtery element. In case of 'point' geometry it returns point coordinates. In case of 'line' geometry it return two coordinates [p1,p2] |
+| getPathPoint(&lt;Number&gt; distance, &lt;Number&gt; pathIndex) | Coords | Returns point on the path. Distance on the path is in meters. This method can used only to 'line' geometries |
+| getPathNED(&lt;Number&gt; distance, &lt;Number&gt; pathIndex) | Object | Returns NED on the path. Distance on the path is in meters. This method can used only to 'line' geometries |
+| getPathLengthToElement(&lt;Number&gt; index, &lt;Number&gt; pathIndex) | Object | Returns information about distance to the line segment in meters and length of line segment itself. |
+| getPathLength(&lt;Number&gt; pathIndex) | Number | Returns total length of the path in meters. |
+| getPathsCount() | Number | Returns total number of paths. |
 
 ## Remaining Map Related Methods
 | Method | Returns | Description |
