@@ -33,4 +33,5 @@ This Example is showing how to create geodata with styled features.
 ### [Geodata with dynamic render](https://jsfiddle.net/ec2gh95a/)
 This example is showing how to combine geodata with dynamically rendered features.
 
-
+### [Geodata - Advanced hover events](https://jsfiddle.net/n0L0o8ca/)
+Expample showing how to work with advanced hover events.
