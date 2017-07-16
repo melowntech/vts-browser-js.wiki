@@ -35,3 +35,6 @@ This example is showing how to combine geodata with dynamically rendered feature
 
 ### [Geodata - Advanced hover events](https://jsfiddle.net/n0L0o8ca/)
 Expample showing how to work with advanced hover events.
+
+### [GPX Viewer](https://jsfiddle.net/bz05rczw/show/)
+Simple application for displaying GPX files.
