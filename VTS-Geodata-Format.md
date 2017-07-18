@@ -540,7 +540,7 @@ Example:
 
 ```javascript
 Example of included function values:
-"property" : "Absolute value of temperature property is: {{"abs" : $temperature}}" 
+"property" : "Absolute value of temperature property is: {{"abs" : "$temperature"}}" 
 ```
 
 
@@ -584,11 +584,11 @@ Example:
 
 
 #### String functions:
-Supported function are: 'strlen', 'lowercase', 'uppercase', 'capitalize'
+Supported functions are: 'strlen' - length of the string, 'str2num' - converts string to the number, 'lowercase', 'uppercase', 'capitalize'. 
 
 ```javascript
 Example:
-"property" : { "lowercase" : $someProperty }  
+"property" : { "lowercase" : "$someProperty" }  
 ```
 
 #### Function working with LOD values
