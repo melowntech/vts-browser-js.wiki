@@ -33,6 +33,9 @@ This Example is showing how to create geodata with styled features.
 ### [Geodata - Import GeoJSON](https://jsfiddle.net/1xf3bxz9/)
 This example demonstrates how to import GeoJSON data.
 
+### [Geodata - Import GeoJSON from URL](https://jsfiddle.net/0puupbmw/)
+This example demonstrates how to import GeoJSON data from the file.
+
 ### [Geodata with dynamic render](https://jsfiddle.net/ec2gh95a/)
 This example is showing how to combine geodata with dynamically rendered features.
 
