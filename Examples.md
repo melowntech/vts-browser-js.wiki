@@ -30,6 +30,9 @@ In this demo demonstrates, how to implement hit test for custom polygon meshes.
 ### [Geodata - Basic](https://jsfiddle.net/c8xez624/)
 This Example is showing how to create geodata with styled features.
 
+### [Geodata - Import GeoJSON](https://jsfiddle.net/1xf3bxz9/)
+This example demonstrates how to import GeoJSON data.
+
 ### [Geodata with dynamic render](https://jsfiddle.net/ec2gh95a/)
 This example is showing how to combine geodata with dynamically rendered features.
 
