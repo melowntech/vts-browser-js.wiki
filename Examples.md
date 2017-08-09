@@ -12,7 +12,7 @@ Layer switcher example, showing how to change bound layer on the surface.
 ### [Switching surfaces](https://jsfiddle.net/07s2qbro/)
 This example demonstrates how to show or hide surfaces on the map.
 
-### [Switching geodata](https://jsfiddle.net/nhdsmbzy/)
+### [Switching geodata](https://jsfiddle.net/f15tx69q/)
 This example demonstrates how to show or hide geodata on the map.
 
 ### [Lines and images](https://jsfiddle.net/bh2L4feh/)
