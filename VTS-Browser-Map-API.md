@@ -124,13 +124,15 @@ The following method creates geodata object which provides methods for adding ve
 | Method | Returns | Description |
 | -------- | -------- | -------- |
 | createGroup(&lt;String&gt; id) | this | Creates group. All features added afterwards will be added to this group. |
-| addPoint( [Coords](#definition-of-coords) coords, &lt;Object&gt; properties, &lt;String&gt; id, &lt;String&gt; srs) | this | Adds point feature. |
+| addPoint( [Coords](#definition-of-coords) coords, &lt;String&gt; heightMode, &lt;Object&gt; properties, &lt;String&gt; id, &lt;String&gt; srs) | this | Adds point feature. |
 | addPointArray( Array of [Coords](#definition-of-coords) coords, &lt;String&gt; heightMode, &lt;Object&gt; properties, &lt;String&gt; id, &lt;String&gt; srs) | this | Adds point array feature. |
 | addLineString( Array of [Coords](#definition-of-coords) line, &lt;String&gt; heightMode, &lt;Object&gt; properties, &lt;String&gt; id, &lt;String&gt; srs) | this | Adds line string feature. |
 | addLineStringArray( Array of Array of [Coords](#definition-of-coords) lines, &lt;String&gt; heightMode, &lt;Object&gt; properties, &lt;String&gt; id, &lt;String&gt; srs) | this | Adds line string array feature. |
 | processHeights(&lt;String&gt; heightSource, &lt;Number&gt; precision/lod, &lt;Function&gt; onProcessed) | null | This function converts all 'float' heights to 'fix' heigths. Once is conversion complete then onProcessed callback is called. Possible hegithSource values are: 'heightmap-by-precision', 'node-by-precision', 'heightmap-by-lod', 'node-by-lod'. Precision means size of sample in heightmap or metanode. Precision value is in meters. |
 | extractGeometry( &lt;String&gt; featureId) | [GedataGeometry](#geodata-geometry) | Returns geodata geomerty object. This object can be use for accessing information about feature geometry. |
 | makeGeodata( &lt;Number&gt; resolution) | [VTSGeodataJSON](../VTS-Geodata-Format) | Returns geodata object in interchangeable form. Resolution parameter is optional and represents maximum quantization range for features coordinates. |
+| importGeodata( &lt;object&gt; geodataJson, &lt;String&gt; groupIdPrefix, &lt;Bool&gt; dontCreateGroups) | null | Imports features. |
+| importGeodJson( &lt;object&gt; geoJson, &lt;String&gt; heightMode, &lt;String&gt; groupIdPrefix, &lt;Bool&gt; dontCreateGroups) | null | Imports features. |
 | makeFreeLayer(&lt;[GeodataStyle](../VTS-Geodata-Format#geo-layer-styles-structure)&gt; style, &lt;Number&gt; resolution) | [FreeLayer](#definition-of-freelayer) | Returns free layer definition. Resolution parameter is optional and represents maximum quantization range for features coordinates. |
 
 ## Geodata Events
