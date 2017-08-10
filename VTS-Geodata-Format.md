@@ -78,29 +78,29 @@ For geo data files will be used JSON file format.
 The coordinates are in physical SRS and are encoded in normalized form as unsigned integers. Each dimension of the group bounding box is thus divided into n positions (n is defined by resolution).  Each vertex is rounded to the nearest discrete position within the bounding box.
 
 ### Auxiliary structures
-```javascript
+```
 Vec3 = [double, double, double]  # array of three doubles
 ```
 
-```javascript
+```
 Vec3ui = [uint, uint, uint]  # array of three uints
 ```
 
-```javascript
+```
 Vec3iz = [int, int, int]  # array of three integers encoded in zig zag format
 ```
 
-```javascript
+```
 RGB = [uint8, uint8, uint8]  # array of three uints
 ```
 
-```javascript
+```
 BBox = [Vec3, Vec3]         # two points representing minimum and maximum extends
                               of bounding box 
 ```
 
 ### Root structure
-```javascript
+```
 {
     version : uint          # file format version
     groups : [Group]        # array of groups containing geo features
@@ -108,7 +108,7 @@ BBox = [Vec3, Vec3]         # two points representing minimum and maximum extend
 ```
 
 ### Group structure
-```javascript
+```
 Group = {
     bbox : BBox             # bounding box enclosing all elements
                               in group
@@ -123,7 +123,7 @@ Group = {
 ```
 
 ### PointArray structure
-```javascript
+```
 PointArray = {
     id : string             # optional: id is needed for switching
                               feature states like hover-style, ...
@@ -139,7 +139,7 @@ PointArray = {
 ```
 
 ### LineString structure
-```javascript
+```
 LineString = {
     id : string             # optional: id is needed for switching
                               feature states like hover-style, ...
@@ -157,7 +157,7 @@ LineString = {
 ```
 
 ### Polygons structure
-```javascript
+```
 Polygons = {
     id : string             # optional: id is needed for switching
                               feature states like hover-style, ...
@@ -235,7 +235,7 @@ The geo data can by visualized by render layers. Each render layer specifies whi
 
 ### Root structure
 
-```javascript
+```
 {
     constants : {}
     bitmaps : {}
@@ -248,7 +248,7 @@ The geo data can by visualized by render layers. Each render layer specifies whi
 
 The constants define values which can be used across all styles. The constants have following form:
 
-```javascript
+```
     constants : {
        @key : value
        ...
@@ -259,7 +259,7 @@ The constants define values which can be used across all styles. The constants h
 
 This structure defines bitmaps which can be used across all styles as icons. The bitmaps have following form:
 
-```javascript
+```
     bitmaps : {
        @bitmapId: url
        ...
@@ -279,15 +279,15 @@ This structure defines render layers. The layers have following form:
 
 
 ### Auxiliary structures
-```javascript
+```
 Vec2 = [double x, double y]  # array of two doubles
 ```
 
-```javascript
+```
 RGBA = [uint8 r, uint8 g, uint8 b, uint8 a]  # array of four uints
 ```
 
-```javascript
+```
 Icon = [string bitmapId,         # id of bitmap stored in bitmaps structure
         uint left,               # coordinates of left top corner of icon
         uint top,                  in pixels
@@ -295,38 +295,38 @@ Icon = [string bitmapId,         # id of bitmap stored in bitmaps structure
         uint height]  
 ```
 
-```javascript
+```
 LineTexture = [string bitmapId,  # id of bitmap stored in bitmaps structure
                uint top,         # vertical texture offset in pixels
                uint height]      # vertical texture size in pixels
 ```
 
-```javascript
+```
 RenderPass = [int zIndex, string layerId]
 ```
 
-```javascript
+```
 DepthOffset = [double globalFactor, double distanceFactor, double tiltFactor]
 ```
 
-```javascript
+```
 Stick = [double maxHeight, double minHeight, double width, uint8 red, uint8 green, uint8 blue]
 ```
 
-```javascript
+```
 Margin = [double horizontalMargin, double verticalMargin] # margin values are in pixels
 ```
 
 ### Classification structures
 
-```javascript
+```
 LineStyle = enum {               # enum value represented by string
     solid,
     textured
 }
 ```
 
-```javascript
+```
 Units = enum {               # enum value represented by string
     pixels,
     meters,
@@ -334,13 +334,13 @@ Units = enum {               # enum value represented by string
 }
 ```
 
-```javascript
+```
 PointStyle = enum {              # enum value represented by string
     solid
 }
 ```
 
-```javascript
+```
 TextAlign = enum {               # enum value represented by string
     left,
     right,
@@ -348,7 +348,7 @@ TextAlign = enum {               # enum value represented by string
 }
 ```
 
-```javascript
+```
 Origin = enum {               # enum value represented by string
     top-left,
     top-right,
@@ -365,7 +365,7 @@ Origin = enum {               # enum value represented by string
 ### Layers structure
 All layers properties are optional. If property is not defined then default value is assigned.
 
-```javascript
+```
 Layer = {
    filter : FilterCondition          # see section about filters conditions
                                        (default = null)
@@ -490,18 +490,18 @@ The filters decides which feature will be rendered by style layer. Each style la
 [">=", value1, value2]       # value1 == value1
 ["<=", value1, value2]       # value1 == value1
 
-["has", value]               # value exists
-["!has", value]              # value not exists
+["has", property]               # property exists
+["!has", property]              # property not exists
 
-["in", key, value1, value2, .. ]    # key is present in values
-["!in", key, value1, value2, .. ]   # key is not present in values
+["in", property, value1, value2, .. ]    # property value is present in listed values
+["!in", property, value1, value2, .. ]   # property value is not present in listed values
 
 ["all", filter1, filter2, ... ]     # all filters are positive
 ["any", filter1, filter2, ... ]     # any filter is positive
 ["none", filter1, filter2, ... ]    # none of filters is positive
 ```
 
-If layer is rendered by multi-pass mechanism then layer filter is ignored. There is special filter value !["skip"], which designates that layer will be only processed in mutipass render or in case that layer is referred by hover or click event.
+If layer is rendered by multi-pass mechanism then layer filter is ignored. There is special filter value ["skip"], which designates that layer will be only processed in mutipass render or in case that layer is referred by hover or click event.
 
 Filters can access special system properties:
  * `#id` contains name of the feature
@@ -512,19 +512,19 @@ Filters can access special system properties:
 
 Style property values can be assigned directly:
 
-```javascript
+```
     "property" : 123
 ```
 
 or can use constant:
 
-```javascript
+```
     "property" : "@name-of-constant"
 ```
 
-or can use property of !PointArray or !LineString object:
+or can use property of PointArray or LineString object:
 
-```javascript
+```
     "property" : "$name-of-property"
 ```
 
@@ -533,12 +533,12 @@ or can use function.
 #### String values can be composed from several sources 
 You can include properties, constants or function values (see more about functions below) into the string. 
 
-```javascript
+```
 Example:
 "property" : "Value of kind property is: {$kind}" 
 ```
 
-```javascript
+```
 Example of included function values:
 "property" : "Absolute value of temperature property is: {{"abs" : "$temperature"}}" 
 ```
@@ -549,7 +549,7 @@ Example of included function values:
 #### Math functions with one parameter:
 Supported function are: 'sgn', 'sin', 'cos', 'tan', 'asin', 'acos', 'atan', 'sqrt', 'abs', 'deg2rad', 'rad2deg'
 
-```javascript
+```
 Example:
 "property" : { "abs" : "$someProperty" }  
 ```
@@ -557,7 +557,7 @@ Example:
 #### Math functions with two parameters:
 Supported function are: 'add', 'sub', 'mul', 'div', 'pow', 'atan2'
 
-```javascript
+```
 Example:
 "property" : { "add" : ["$someProperty", "@someConstant"] }  
 ```
@@ -565,7 +565,7 @@ Example:
 #### Min, Max functions:
 Sets minimum or maximum value from provided array.
 
-```javascript
+```
 "property" : { "min" : [value1, value2, ...] }
 
 Example:
@@ -575,7 +575,7 @@ Example:
 #### Conditional functions:
 Sets property value based on result of condition. The condition expression has same syntax as filters.
 
-```javascript
+```
 "property" : { "if" : [condition, valueWhenTrue, valueWhenFalse] }
 
 Example:
@@ -586,7 +586,7 @@ Example:
 #### String functions:
 Supported functions are: 'strlen' - length of the string, 'str2num' - converts string to the number, 'lowercase', 'uppercase', 'capitalize'. 
 
-```javascript
+```
 Example:
 "property" : { "lowercase" : "$someProperty" }  
 ```
@@ -596,7 +596,7 @@ Example:
  * '''lod-scaled''' - The value is scaled according to LOD. The array contains three parameters. First parameter is reference LOD. Second parameter is value that corresponds to reference LOD. The value can be only number. It is also possible to provide array of LOD value pairs as a second parameter. In this case is value for second parameter searched same way as in case of '''discrete''' function. Third parameter is optional. Default value for third parameter is 1. Smaller values than 1 means that values became larger relatively to previous LOD level. Larger values than 1 means that values became smaller relatively to previous LOD level. 
 
 #### Discrete function:
-```javascript
+```
 "property" : { "discrete" : [[lod, value],...] }
 
 Example:
@@ -604,7 +604,7 @@ Example:
 ```
 
 #### Linear function:
-```javascript
+```
 "property" : { "linear" : [[lod, value],...] }
 
 Example:
@@ -612,14 +612,14 @@ Example:
 ```
 
 #### Lod-scaled function:
-```javascript
+```
 "property" : { "lod-scaled" : [lod, value, baseFacor] }
 
 Example:
 "property" : { "lod-scaled" : [5, 20, 1] }        
 ```
 
-```javascript
+```
 "property" : { "lod-scaled" : [lod, [[lod,value],...], baseFacor] }
 
 Example:
