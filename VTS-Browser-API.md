@@ -59,6 +59,8 @@ More examples can be found [here](#more-examples).
 | controlSearch | Bool | true | true | Sets control visibility |
 | controlSearchValue | String | null | false | Sets initial search value. If position is found map displays this position |
 | controlSearchElement |  HTMLElement/String | null | false | Sets in which HTML element will be search bar placed 
+| controlSearchSrs |  HTMLElement/String | null | true | Sets in which SRS are coordinates in the search result.  
+| controlSearchFilter |  Bool | null | true | Sets whether search results will be filtered by default filter. 
 | controlFullscreen | Bool | false | true | Sets control visibility |
 
 
