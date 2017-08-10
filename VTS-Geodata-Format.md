@@ -224,7 +224,7 @@ The geo data can by visualized by render layers. Each render layer specifies whi
             "line-color" : "@black"
         },
         "restaurant" : {
-            "filter" : ["##", "$kind", "restaurant"],
+            "filter" : ["==", "$kind", "restaurant"],
             "icon" : true,
             "icon-source" : "@icon-restaurant",
             "label" : true
