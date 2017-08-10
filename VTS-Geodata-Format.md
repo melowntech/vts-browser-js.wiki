@@ -202,14 +202,14 @@ The geo data can by visualized by render layers. Each render layer specifies whi
 
     "layers" : {
         "roads" : {
-            "filter" : ["##", "$kind", "road"],
+            "filter" : ["==", "$kind", "road"],
             "line-width" : "@road-width",
             "line-color" : "@road-color",
             "line-flat" : true,
             "visible" : "@road-visible",
         },
         "wide-roads" : {
-            "filter" : ["##", "$kind", "highway"],
+            "filter" : ["==", "$kind", "highway"],
             "inherit" : "roads-border-only",
             "line-width" : "@wide-road-width"
         },
