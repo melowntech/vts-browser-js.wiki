@@ -42,7 +42,7 @@ This example is showing how to combine geodata with dynamically rendered feature
 ### [Geodata - Hover events](https://jsfiddle.net/gyjwxbfj/)
 Expample showing how to work with hover events.
 
-### [Geodata - Advanced hover events](https://jsfiddle.net/n0L0o8ca/)
+### [Geodata - Advanced hover events](https://jsfiddle.net/m08qr0ft/)
 Expample showing how to work with advanced hover events.
 
 ### [GPX Viewer](https://jsfiddle.net/jpzzbmhp/show/)
