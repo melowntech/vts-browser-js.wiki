@@ -431,16 +431,7 @@ Layer = {
                                        (default = [5,5])
 
    polygon : bool                    # draw polygon (default = false)
-   polygon-surface-color : RGBA      # color of polygon surface
-                                       (default = [255,255,255,255])
-   polygon-border : bool             # draw polygon border (default = false)
-   polygon-border-style : LineStyle  # (default = "solid") 
-   polygon-border-width : double     # width of polygon border line in pixels
-                                       (default = 1)
-   polygon-border-color : RGBA       # color of polygon border line
-                                       (default = [255,255,255,255])
-
-
+   polygon-color : RGBA              # color of polygon surface
 
    z-index : int                     # sets render order, range from -255 to 255
                                        (default = 0)
