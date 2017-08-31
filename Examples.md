@@ -24,10 +24,10 @@ In this example, user can mark point on surface using mouse click.
 ### [Meshes](https://jsfiddle.net/jyyLd8kv/)
 In this demo we demonstrate, how to place custom polygon meshes (with texture) on the terain surface.
 
-### [Meshes- hit](https://jsfiddle.net/gw1o63ez/)
+### [Meshes - Hit test](https://jsfiddle.net/gw1o63ez/)
 In this demo demonstrates, how to implement hit test for custom polygon meshes.
 
-### [Meshes- Import OBJ](https://jsfiddle.net/rbawkcsf/)
+### [Meshes - Import OBJ](https://jsfiddle.net/rbawkcsf/)
 Example showing how to import OBJ files and display them in the map.
 
 ### [Geodata - Basic](https://jsfiddle.net/c8xez624/)
