@@ -27,6 +27,9 @@ In this demo we demonstrate, how to place custom polygon meshes (with texture) o
 ### [Meshes- hit](https://jsfiddle.net/gw1o63ez/)
 In this demo demonstrates, how to implement hit test for custom polygon meshes.
 
+### [Meshes- Import OBJ](https://jsfiddle.net/gw1o63ez/)
+Example showing how to import OBJ files and display them in the map.
+
 ### [Geodata - Basic](https://jsfiddle.net/c8xez624/)
 This Example is showing how to create geodata with styled features.
 
@@ -40,10 +43,10 @@ This example demonstrates how to import GeoJSON data from the file.
 This example is showing how to combine geodata with dynamically rendered features.
 
 ### [Geodata - Hover events](https://jsfiddle.net/gyjwxbfj/)
-Expample showing how to work with hover events.
+Example showing how to work with hover events.
 
 ### [Geodata - Advanced hover events](https://jsfiddle.net/m08qr0ft/)
-Expample showing how to work with advanced hover events.
+Example showing how to work with advanced hover events.
 
 ### [GPX Viewer](https://jsfiddle.net/jpzzbmhp/show/)
 Simple application for displaying GPX files.
