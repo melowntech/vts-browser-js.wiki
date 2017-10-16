@@ -45,6 +45,12 @@ This example is showing how to combine geodata with dynamically rendered feature
 ### [Geodata - Hover events](https://jsfiddle.net/gyjwxbfj/)
 Example showing how to work with hover events.
 
+### [Geodata - Click events](https://jsfiddle.net/1o2pwrdw/)
+Example showing how to work with click events.
+
+### [Geodata - Click and hover events](https://jsfiddle.net/yf5mpnbr/)
+Example showing how to combine click and hover events.
+
 ### [Geodata - Advanced hover events](https://jsfiddle.net/m08qr0ft/)
 Example showing how to work with advanced hover events.
 
