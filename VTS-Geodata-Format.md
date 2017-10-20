@@ -310,7 +310,7 @@ DepthOffset = [double globalFactor, double distanceFactor, double tiltFactor]
 ```
 
 ```
-Stick = [double maxHeight, double minHeight, double width, uint8 red, uint8 green, uint8 blue]
+Stick = [double maxHeight, double minHeight, double width, uint8 red, uint8 green, uint8 blue, uint8 alpha]
 ```
 
 ```
@@ -412,7 +412,7 @@ Layer = {
    icon-offset : Vec2                # offset in pixels (default = [0,0])
    icon-origin : Origin              # (default = "bottom-center")
    icon-stick : Stick                # applies stick to the icon
-                                       (default = [0,0,0,255,255,255])
+                                       (default = null)
 
    label : bool                      # draw label (default = false)
    label-source : string             # name of feature property from which will be
@@ -424,7 +424,7 @@ Layer = {
    label-width : double              # sets width at which text will be wrapped
                                        (default = 200)
    label-stick : Stick               # applies stick to the label
-                                       (default = [0,0,0,255,255,255])
+                                       (default = null)
    label-no-overlap : bool           # prevents overlapping labels by hiding labels
                                        which are rendered later (default = true)
    label-no-overlap-margin : Margin  # sets margin around label
