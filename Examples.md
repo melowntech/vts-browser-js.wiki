@@ -15,7 +15,7 @@ This example demonstrates how to show or hide surfaces on the map.
 ### [Switching geodata](https://jsfiddle.net/wk4xa9zx/)
 This example demonstrates how to show or hide geodata on the map.
 
-### [Lines and images](https://jsfiddle.net/bh2L4feh/)
+### [Lines and images](https://jsfiddle.net/anxgpn3y/)
 Example showing how to add line and point features on the surface with map browser capabilities.
 
 ### [Hit surface](https://jsfiddle.net/p01sbgLz/)
