@@ -12,7 +12,7 @@
  * [Renderer](VTS-Browser-Renderer-API)
  * [Utility](VTS-Browser-Utility-API)
 
-#### VTS File Formats
+#### VTS File Format
  * [Geodata](VTS-Geodata-Format)
 
 #### Examples
