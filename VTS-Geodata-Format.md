@@ -441,7 +441,7 @@ Layer = {
    hover-layer : string              # enables change of layer when hover event
                                        occurs (default = "")
    click-event : bool                # enables click events (default = false)
-   advanced-hit : bool               # when advanced hit s enabled then hover and
+   advanced-hit : bool               # when advanced hit is enabled then hover and
                                      # click events report which inner element of
                                      # the feature is interacted
    visible : bool                    # sets whether feature will be visible
@@ -459,7 +459,7 @@ Layer = {
                                        displayed feature is as large as screen (vertically).
                                        Size of the feature in the real world is defined
                                        by its radius (meters). Used form: [radius,
-                                       radiusMultiplicator, minViewExtent, maxVieExtent]
+                                       radiusMultiplicator, minViewExtent, maxViewExtent]
                                        (default = null)
 
    next-pass : [RenderPass]          # feature can be rendered multiple times with
@@ -474,12 +474,12 @@ Layer = {
 The filters decides which feature will be rendered by style layer. Each style layer goes through all features and these features for which filter result positive are rendered with that style layer. Supported filter are:
 
 ```
-["==", value1, value2]       # value1 == value1
-["!=", value1, value2]       # value1 == value1
-[">", value1, value2]       # value1 == value1
-["<", value1, value2]       # value1 == value1
-[">=", value1, value2]       # value1 == value1
-["<=", value1, value2]       # value1 == value1
+["==", value1, value2]       # value1 == value2
+["!=", value1, value2]       # value1 != value2
+[">", value1, value2]       # value1 > value2
+["<", value1, value2]       # value1 < value2
+[">=", value1, value2]       # value1 >= value2
+["<=", value1, value2]       # value1 <= value2
 
 ["has", property]               # property exists
 ["!has", property]              # property not exists
