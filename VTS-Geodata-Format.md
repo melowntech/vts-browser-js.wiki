@@ -604,14 +604,14 @@ Example:
 
 #### Lod-scaled function:
 ```
-"property" : { "lod-scaled" : [lod, value, baseFacor] }
+"property" : { "lod-scaled" : [lod, value, baseFactor] }
 
 Example:
 "property" : { "lod-scaled" : [5, 20, 1] }        
 ```
 
 ```
-"property" : { "lod-scaled" : [lod, [[lod,value],...], baseFacor] }
+"property" : { "lod-scaled" : [lod, [[lod,value],...], baseFactor] }
 
 Example:
 "property" : { "lod-scaled" : [5, [[5,20],[15, 10]], 1] }
