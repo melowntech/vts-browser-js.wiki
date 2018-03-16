@@ -48,7 +48,7 @@ Example showing how to work with hover events.
 ### [Geodata - Click events](https://jsfiddle.net/1o2pwrdw/)
 Example showing how to work with click events.
 
-### [Geodata - Click and hover events](https://jsfiddle.net/yf5mpnbr/)
+### [Geodata - Click and hover events](https://jsfiddle.net/n71Lvxqm/)
 Example showing how to combine click and hover events.
 
 ### [Geodata - Advanced hover events](https://jsfiddle.net/m08qr0ft/)
