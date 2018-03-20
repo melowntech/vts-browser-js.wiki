@@ -1,9 +1,17 @@
 # VTS Browser JS
 
-The VTS Browser JS is a *JavaScript WebGL rendering engine* used and developed by Melown Technologies SE (http://melown.com) as part of their VTS 3D map streaming and rendering stack. Live examples can be found [here](https://www.melown.com/intergeo2017/), [here](https://www.melown.com/mercury/) or [here](https://github.com/Melown/vts-browser-js/wiki/Examples)
+The VTS Browser JS is a *JavaScript WebGL rendering engine* used and developed by Melown Technologies SE (http://melown.com) as part of their VTS 3D map streaming and rendering stack.
 
+## Examples
+ * [Live examples in JSFiddle](https://github.com/Melown/vts-browser-js/wiki/Examples)
+ * [Intergeo presentation](https://www.melown.com/intergeo2017/)
+ * [Mercury](https://www.melown.com/mercury/)
+
+## Prebuild libraies and demos
+In case you do not want to build libray, there is a [link](https://github.com/Melown/vts-browser-js/releasesi) where you can find latest compiled libraries with demo examples.
+
+## VTS API Architecture
 The VTS Browser JS provides two interfaces VTS Browser API and VTS Browser Core API. The VTS Core API is more low level API than VTS Browser API. The VTS Core API only renders map. Its up to user to implement user interface and navigation. In case you looking for more out of the box solution then you should try VTS Browser API.
-
 
 ## VTS Browser API
  * [Browser](VTS-Browser-API)
