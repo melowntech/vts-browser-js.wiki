@@ -334,6 +334,10 @@ Stick = [double maxHeight, double minHeight, double width, uint8 red, uint8 gree
 Margin = [double horizontalMargin, double verticalMargin] # margin values are in pixels
 ```
 
+```
+LabelOutline [double outlineThickness, double textThickness, double textBlurriness, double outlineBlurriness] # thickeness values have range from 0 to 1.0, reasonable range of values for blurriness is from 0 to 20
+```
+
 ### Classification structures
 
 ```
@@ -411,6 +415,10 @@ Layer = {
                                      for flat lines (default = false)
    line-label-font : [string]        # see label-font
    line-label-color : RGBA           # (default = [255,255,255,255])
+   line-label-color2 : RGBA          # color of the text outline
+                                       (default = [0,0,0,255])
+   line-label-outline : LabelOutline # style of the text outline
+                                       (default = [0.25,0.75,2.2,2.2])
    line-label-source : string        # name of feature property from which will be
                                        label text used (default = "$name")
    line-label-size : double          # font size in meters (default = 1)
@@ -443,6 +451,11 @@ Layer = {
    label-source : string             # name of feature property from which will be
                                        label text used (default = "$name")
    label-size : double               # font size in pixels (default = 10)
+   label-color : RGBA                # (default = [0,0,0,255])
+   label-color2 : RGBA               # color of the text outline
+                                       (default = [0,0,0,255])
+   label-outline : LabelOutline      # style of the text outline
+                                       (default = [0.25,0.75,2.2,2.2])
    label-offset : Vec2               # offset in pixels (default = [0,0])
    label-origin : Origin             # (default = "bottom-center")
    label-align : TextAlign           # (default = "center")
