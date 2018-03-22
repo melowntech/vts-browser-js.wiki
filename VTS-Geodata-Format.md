@@ -194,11 +194,15 @@ The geo data can by visualized by render layers. Each render layer specifies whi
        "@road-visible" : { "discrete": [[4, false], [5, true]] },
        "@black" : [0,0,0,255],
        "@icon-restaurant" : ["icons", 0, 0, 24, 24]
-    }
+    },
+
+    "fonts": {
+      "noto-basic": "https://cdn.melown.com/libs/vtsjs/fonts/noto-basic/1.0.0/noto.fnt"
+    },
 
     "bitmaps" : {
        "icons" : "http://mapserver.mapy.cz/img/map-icons.png"
-    }
+    },
 
     "layers" : {
         "roads" : {
@@ -227,7 +231,8 @@ The geo data can by visualized by render layers. Each render layer specifies whi
             "filter" : ["==", "$kind", "restaurant"],
             "icon" : true,
             "icon-source" : "@icon-restaurant",
-            "label" : true
+            "label" : true,
+            "label-font" : ["noto-basic"]
         }
     }
 }
@@ -238,6 +243,7 @@ The geo data can by visualized by render layers. Each render layer specifies whi
 ```
 {
     constants : {}
+    fonts : {}
     bitmaps : {}
     layers : {}
 }
@@ -251,6 +257,17 @@ The constants define values which can be used across all styles. The constants h
 ```
     constants : {
        @key : value
+       ...
+    }
+```
+
+### Fonts
+
+This structure defines fonts which can be used across all styles in labels. The fonts have following form:
+
+```
+    fonts : {
+       @fontId: url
        ...
     }
 ```
