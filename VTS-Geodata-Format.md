@@ -475,6 +475,13 @@ Layer = {
                                        (default = 0)
    zbuffer-offset : DepthOffset      # sets zbuffer offset of rendered feature
                                        (default = [1,1,1])
+
+   selected-layer : string           # sets which layer will be used when feature
+                                       is selected (default = "")
+   selected-hover-layer : string     # sets which layer will be used when feature
+                                       is selected and hovered (default = "")
+   enter-event : bool                # enables enter events (default = false)
+   leave-event : bool                # enables leave events (default = false)
    hover-event : bool                # enables hover events (default = false)
    hover-layer : string              # enables change of layer when hover event
                                        occurs (default = "")
@@ -482,6 +489,7 @@ Layer = {
    advanced-hit : bool               # when advanced hit is enabled then hover and
                                      # click events report which inner element of
                                      # the feature is interacted
+
    visible : bool                    # sets whether feature will be visible
                                        (default = true)
    visibility : double               # set from which distance will be feature
@@ -499,6 +507,10 @@ Layer = {
                                        by its radius (meters). Used form: [radius,
                                        radiusMultiplicator, minViewExtent, maxViewExtent]
                                        (default = null)
+   culling : double                  # sets angle (between eye and feature ground normal)
+                                       after which feature will not visible. For example 
+                                       when features on the opposite side of the planet
+                                       should not be visible use value 90. (default = 180)
 
    next-pass : [RenderPass]          # feature can be rendered multiple times with
                                        different layers. The z-index value in
@@ -536,7 +548,7 @@ Filters can access special system properties:
  * `#id` contains name of the feature
  * `#group` contains name of group in which is rendered feature stored
  * `#type` identifies feature type. Possible values are "point", "line", "polygon"
- * `#tileSize` size of the tile
+ * `#tileSize` size of the tile (usually in meters)
  * `#lod` the LOD of the tile
 
 ### Style property values
