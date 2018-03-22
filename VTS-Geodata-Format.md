@@ -523,6 +523,8 @@ Filters can access special system properties:
  * `#id` contains name of the feature
  * `#group` contains name of group in which is rendered feature stored
  * `#type` identifies feature type. Possible values are "point", "line", "polygon"
+ * `#tileSize` size of the tile
+ * `#lod` the LOD of the tile
 
 ### Style property values
 
@@ -600,7 +602,7 @@ Example:
 
 
 #### String functions:
-Supported functions are: 'strlen' - length of the string, 'str2num' - converts string to the number, 'lowercase', 'uppercase', 'capitalize'. 
+Supported functions are: 'strlen' - length of the string, 'str2num' - converts string to the number, 'lowercase', 'uppercase', 'capitalize', 'has-fonts' - returns whether the font array contain all glyphs for the string, 'has-latin' - returns whether string contains some Latin characters, 'is-cjk' - returns whether string contain only CJK (Chinese, Japanese, Korean) characters
 
 ```
 Example:
