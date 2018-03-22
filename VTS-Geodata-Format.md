@@ -408,7 +408,8 @@ Layer = {
    line-color : RGBA                 # (default = [255,255,255,255])
 
    line-label : bool                 # draw line label, line labels can be used only
-                                       for flat lines (default = false)
+                                     for flat lines (default = false)
+   line-label-font : [string]        # see label-font
    line-label-color : RGBA           # (default = [255,255,255,255])
    line-label-source : string        # name of feature property from which will be
                                        label text used (default = "$name")
@@ -432,6 +433,13 @@ Layer = {
                                        (default = null)
 
    label : bool                      # draw label (default = false)
+   label-font : [string]             # array of the font Ids set which fonts will
+                                       be used for the labels. Fonts array forms
+                                       cascade. If the glyph is not found in the
+                                       first font, the next font in the array is
+                                       used. This way is searched whole array of
+                                       the fonts until is font containing desired
+                                       glyph found. (default = [#default])
    label-source : string             # name of feature property from which will be
                                        label text used (default = "$name")
    label-size : double               # font size in pixels (default = 10)
