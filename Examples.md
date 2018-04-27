@@ -3,56 +3,56 @@
 ### [Basic example](https://jsfiddle.net/a5rh6vnh/2/)
 Basic example which shows how to display the map in the webpage
 
-### [Flights](https://jsfiddle.net/2sdyfekd/1/)
+### [Flights](https://jsfiddle.net/ycLt5b6p/)
 Example showing how to fly between locations using browser's autopilot capabilities.
 
-### [Switching bound layers](https://jsfiddle.net/xeef5s4r/)
+### [Switching bound layers](https://jsfiddle.net/9xr5tx63/)
 Layer switcher example, showing how to change bound layer on the surface.
 
-### [Switching surfaces](https://jsfiddle.net/07s2qbro/)
+### [Switching surfaces](https://jsfiddle.net/v2y3kv4t/)
 This example demonstrates how to show or hide surfaces on the map.
 
-### [Switching geodata](https://jsfiddle.net/4fz4y9m0/)
+### [Switching geodata](https://jsfiddle.net/7vuvgdme/)
 This example demonstrates how to show or hide geodata on the map.
 
-### [Lines and images](https://jsfiddle.net/anxgpn3y/)
+### [Lines and images](https://jsfiddle.net/su549bnL/)
 Example showing how to add line and point features on the surface with map browser capabilities.
 
-### [Hit surface](https://jsfiddle.net/p01sbgLz/)
+### [Hit surface](https://jsfiddle.net/hfeb7dct/)
 In this example, user can mark point on surface using mouse click.
 
-### [Meshes](https://jsfiddle.net/jyyLd8kv/)
+### [Meshes](https://jsfiddle.net/Lzb2o5uj/)
 In this demo we demonstrate, how to place custom polygon meshes (with texture) on the terrain surface.
 
-### [Meshes - Hit test](https://jsfiddle.net/gw1o63ez/)
+### [Meshes - Hit test](https://jsfiddle.net/mgqj09qr/)
 In this demo demonstrates, how to implement hit test for custom polygon meshes.
 
-### [Meshes - Import OBJ](https://jsfiddle.net/uLqyjpu0/)
+### [Meshes - Import OBJ](https://jsfiddle.net/2uubdxa7/)
 Example showing how to import OBJ files and display them in the map.
 
-### [Geodata - Basic](https://jsfiddle.net/c8xez624/)
+### [Geodata - Basic](https://jsfiddle.net/jjynbpoL/)
 This Example is showing how to create geodata with styled features.
 
-### [Geodata - Import GeoJSON](https://jsfiddle.net/1xf3bxz9/)
+### [Geodata - Import GeoJSON](https://jsfiddle.net/uhvxsdsf/)
 This example demonstrates how to import GeoJSON data.
 
-### [Geodata - Import GeoJSON from URL](https://jsfiddle.net/0puupbmw/)
+### [Geodata - Import GeoJSON from URL](https://jsfiddle.net/2sowet7x/)
 This example demonstrates how to import GeoJSON data from the file.
 
-### [Geodata with dynamic render](https://jsfiddle.net/ec2gh95a/)
+### [Geodata with dynamic render](https://jsfiddle.net/aq29vhpm/)
 This example is showing how to combine geodata with dynamically rendered features.
 
-### [Geodata - Hover events](https://jsfiddle.net/gyjwxbfj/)
+### [Geodata - Hover events](https://jsfiddle.net/o722Ltxa/)
 Example showing how to work with hover events.
 
-### [Geodata - Click events](https://jsfiddle.net/1o2pwrdw/)
+### [Geodata - Click events](https://jsfiddle.net/8ky5prcL/)
 Example showing how to work with click events.
 
-### [Geodata - Click and hover events](https://jsfiddle.net/n71Lvxqm/)
+### [Geodata - Click and hover events](https://jsfiddle.net/b5t4va4q/)
 Example showing how to combine click and hover events.
 
-### [Geodata - Advanced hover events](https://jsfiddle.net/m08qr0ft/)
+### [Geodata - Advanced hover events](https://jsfiddle.net/yLduqhL8/)
 Example showing how to work with advanced hover events.
 
-### [GPX Viewer](https://jsfiddle.net/jpzzbmhp/show/)
+### [GPX Viewer](https://jsfiddle.net/3sr0d8g5/show/)
 Simple application for displaying GPX files.
