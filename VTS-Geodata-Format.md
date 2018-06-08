@@ -635,7 +635,7 @@ Example:
 ```
 
 #### Function working with LOD values
- * '''discrete''', '''linear''' - An array of LOD and value pairs. In case of '''discrete''' function is nearest LOD value pair searched for required LOD. In case of '''linear''' function is value for required LOD obtained by linear interpolation of two nearest LOD value pairs. The value can be a number, boolean or color. If LOD is outside defined boundaries then value of nearest boundary is used. The LOD and value pairs have to be sorted by LOD values in ascending order.
+ * '''discrete''', '''linear''' - An array of LOD and value pairs. In case of '''discrete''' function is nearest lower LOD value pair searched for required LOD. In case of '''linear''' function is value for required LOD obtained by linear interpolation of two nearest LOD value pairs. The value can be a number, boolean or color. If LOD is outside defined boundaries then value of nearest boundary is used. The LOD and value pairs have to be sorted by LOD values in ascending order.
  * '''lod-scaled''' - The value is scaled according to LOD. The array contains three parameters. First parameter is reference LOD. Second parameter is value that corresponds to reference LOD. The value can be only number. It is also possible to provide array of LOD value pairs as a second parameter. In this case is value for second parameter searched same way as in case of '''discrete''' function. Third parameter is optional. Default value for third parameter is 1. Smaller values than 1 means that values became larger relatively to previous LOD level. Larger values than 1 means that values became smaller relatively to previous LOD level. 
 
 #### Discrete function:
@@ -668,3 +668,33 @@ Example:
 Example:
 "property" : { "lod-scaled" : [5, [[5,20],[15, 10]], 1] }
 ```
+#### More general Discrete and Linear functions
+Previous functions worked directly with LOD values. In some cases we need function which can work with other properties than LOD values. For these cases there are functions: '''discrete2''', '''linear2'''. These functions work same was as previously mentioned '''discrete''', '''linear''' functions. Only difference is that instead of LOD values they refer to the value of the property which is declared at the beginning of the function. 
+
+#### Discrete2 function:
+```
+"property" : { "discrete2" : [property, [[propertyValue, value],...]] }
+
+Examples:
+"property" : { "discrete2" : ["$population",  [[1000, 20], [2000, 30]]] }  
+
+"property" : { "discrete2" : ["@road-width",  [[10, 25], [20, 45]]] }  
+
+"property" : { "discrete2" : ["#lod",  [[5, [0,0,0,255]], [7, [255,0,0,255]]]] }  
+
+```
+
+#### Linear2 function:
+```
+"property" : { "linear2" : [property, [[propertyValue, value],...]] }
+
+Examples:
+"property" : { "linear2" : ["$elevation",  [[1000, 42], [8000, 85]]] }  
+
+"property" : { "linear2" : ["#lod",  [[5, [0,255,0,255]], [17, [255,0,0,255]]]] }  
+
+```
+
+
+
+
