@@ -669,7 +669,7 @@ Example:
 "property" : { "lod-scaled" : [5, [[5,20],[15, 10]], 1] }
 ```
 #### More general Discrete and Linear functions
-Previous functions worked directly with LOD values. In some cases we need function which can work with other properties than LOD values. For these cases there are functions: 'discrete2', 'linear2'. These functions work same was as previously mentioned 'discrete', 'linear' functions. Only difference is that instead of LOD values they refer to the value of the property which is declared at the beginning of the function. 
+Previous functions worked directly with LOD values. In some cases we need function which can work with other properties than LOD values. For these cases there are functions 'discrete2' and 'linear2'. These functions work same was as previously mentioned 'discrete' and 'linear' functions. Only difference is that instead of LOD values they refer to the value of the property which is declared at the beginning of the function. 
 
 #### Discrete2 function:
 ```
