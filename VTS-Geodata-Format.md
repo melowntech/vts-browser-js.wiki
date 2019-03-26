@@ -559,6 +559,8 @@ Filters can access special system properties:
  * `#type` identifies feature type. Possible values are "point", "line", "polygon"
  * `#tileSize` size of the tile (usually in meters)
  * `#lod` the LOD of the tile
+ * `#language` returns user language 
+ * `#dpr` device pixel ratio (where 1 equals to 96 dpi) 
 
 ### Style property values
 
