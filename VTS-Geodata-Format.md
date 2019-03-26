@@ -335,7 +335,14 @@ Margin = [double horizontalMargin, double verticalMargin] # margin values are in
 ```
 
 ```
-LabelOutline [double outlineThickness, double textThickness, double textBlurriness, double outlineBlurriness] # thickeness values have range from 0 to 1.0, reasonable range of values for blurriness is from 0 to 20
+LabelOutline [double outlineThickness, double textThickness, double textBlurriness, double outlineBlurriness]
+   # thickeness values have range from 0 to 1.0,
+     # the label glyphs are represented by signed distance fields
+     # where value 0 represents most outer contour of the glyph,
+     # value 1.0 represents most inner contour of the glyph.
+   # bluriness - reasonable range of values for blurriness is from 0 to 20
+     # where value 0 represents no blur applied
+     # value 20 represents maximum blur applied
 ```
 
 ### Classification structures
