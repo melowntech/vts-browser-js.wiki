@@ -403,16 +403,18 @@ Layer = {
                                        inherited (default = "")
 
    line : bool                       # draw line feature (default = false)
-   line-flat : bool                  # sets whether line will have uniform width or
-                                       will have flat shape (default = false)
+   line-flat : bool                  # instead of having uniform pixel width the 
+                                       line will be drawn as a flat line parallel 
+                                       to the ellipsoid surface if set
+                                       (default = false)
    line-width : double               # width of line in meters (flat line) or in
                                        pixels (default = 1)
-   line-width-units : Units          # for line-flat == false are supported units "pixels"
-                                         and "ratio". The "ratio" means ratio of
-                                         screenHeight (default = "pixels") 
-                                       for line-flat == true are supported units "meters"
-                                         and "ratio". The "ratio" means ratio of
-                                         viewExtent (default = "meters") 
+   line-width-units : Units          # for line-flat == false are supported units 
+                                        "pixels" and "ratio". The "ratio" means ratio 
+                                         of screenHeight (default = "pixels") 
+                                       for line-flat == true are supported units 
+                                         "meters" and "ratio". The "ratio" means ratio
+                                         of viewExtent (default = "meters") 
    line-style : LineStyle            # (default = "solid") 
    line-style-texture : LineTexture  # sets which texture will be used textured lines
    line-style-background : RGBA      # sets color for transparent parts of textured
