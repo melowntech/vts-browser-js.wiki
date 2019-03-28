@@ -483,7 +483,7 @@ Layer = {
    z-index : int                     # sets render order, range from -255 to 255
                                        (default = 0)
    zbuffer-offset : DepthOffset      # sets zbuffer offset of rendered feature
-                                       (default = [1,1,1])
+                                       (default = [0,0,0])
 
    selected-layer : string           # sets which layer will be used when feature
                                        is selected (default = "")
