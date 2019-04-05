@@ -682,6 +682,8 @@ Examples:
 #### Lod-scaled function:
 This function takes as input LOD and corresponding value for that LOD and returns value scaled for the current LOD. The value of the second function parameter can be only number. Third parameter is optional. Default value for the third parameter is 1. Smaller values than 1 means that values became larger relatively to previous LOD level. Larger values than 1 means that values became smaller relatively to previous LOD level. 
 
+Note: Returns `value`\*(2\*`baseFactor`)<sup>`lod` - `#lod`</sup> , where `#lod` is actual LOD at time of evaluation.
+
 ```
 "property" : { "lod-scaled" : [lod, value, baseFactor] }
 
