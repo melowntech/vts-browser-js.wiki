@@ -647,18 +647,10 @@ Example:
 "property" : { "lowercase" : "$someProperty" }  
 ```
 
-#### Discrete function:
-Defines an array of LOD and value pairs. Resulting value is the second element of the pair which carries the highest lower value to current LOD as its first element. The value of the second element can be a number, boolean or color. If LOD is outside defined boundaries then value of nearest boundary is used. The LOD and value pairs have to be sorted by LOD values in ascending order.
-
-```
-"property" : { "discrete" : [[lod, value],...] }
-
-Example:
-"property" : { "discrete" : [[5, 20], [10, 4]] }  
-```
-
 #### Discrete2 function:
-First function parameter refers to the property. Value of the referred property is then searched in the array of key and value pairs. This array is defined in the second function parameter. Resulting function value is the second element of the pair which carries the highest lower value to the value stored as its first element (key). The value of the first element (key) can be only number. The value second element can be a number, boolean or color. If LOD is outside defined boundaries then value of nearest boundary is used. The LOD and value pairs have to be sorted by LOD values in ascending order.
+
+Finds closest `key` `<=` `property` value and returns `value` from corresponding to `[key,value]` pair. `property` values outside `key` range are mapped to `value` corresponding to the closest `key`. `[key,value]` pairs must be sorted by `key` in ascending order. Value of `property` must be numeric, `values` from `[key, value]` pairs may be numeric, boolean or color.
+
 
 ```
 "property" : { "discrete2" : [property, [[key, value],...]] }
@@ -672,18 +664,10 @@ Examples:
 
 ```
 
-#### Linear function:
-Defines an array of LOD and value pairs. Two pairs with first element values closest to the current LOD value are searched. Values of second elements of the matched pairs are linearly interpolated and returned as resulting function value. The value of the second element can be a number or color. If LOD is outside defined boundaries then value of nearest boundary is used. The LOD and value pairs have to be sorted by LOD values in ascending order.
-
-```
-"property" : { "linear" : [[lod, value],...] }
-
-Example:
-"property" : { "linear" : [[5, 20], [10, 4]] }    
-```
-
 #### Linear2 function:
-First function parameter refers to the property. Value of the referred property is then searched in the array of key and value pairs. This array is defined in the second function parameter. Two pairs with first element (key) values closest to searched value are selected. Values of second elements of the matched pairs are linearly interpolated and returned as resulting function value. Value of the first element (key) can be only number. The value of the second element can be a number or color. If LOD is outside defined boundaries then value of nearest boundary is used. The LOD and value pairs have to be sorted by LOD values in ascending order.
+
+Returns a linear interpolation of `values` from `[key, value]` pairs adjacent to `property` value. `property` values outside `key` range are mapped to `value` corresponding to the closest `key`. `[key,value]` pairs must be sorted by `key` in ascending order. Value of `property` must be numeric, `values` from `[key, value]` pairs may be numeric or color.
+
 
 ```
 "property" : { "linear2" : [property, [[key, value],...]] }
