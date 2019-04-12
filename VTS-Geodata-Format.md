@@ -335,9 +335,9 @@ Margin = [double horizontalMargin, double verticalMargin] # margin values are in
 ```
 
 ```
-LabelOutline = [double outlineThickness, double textThickness, double textBlurriness, double outlineBlurriness]
+LabelOutline = [double outlineThinness, double textThinness, double textBlurriness, double outlineBlurriness]
 
-   # thickeness values have range from 0 to 1.0,
+   # thinness values have range from 0 to 1.0,
      the label glyphs are represented by signed distance fields
      where value 0 represents most outer contour of the glyph,
      value 1.0 represents most inner contour of the glyph.
