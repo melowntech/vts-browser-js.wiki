@@ -721,8 +721,8 @@ Example:
 This function convert input value in to the logarithmic scale. You have to provide maximum range of the input value (maxInputValue). Resulting value is usually in the range 0 - 100. You can specify you own range by setting optional parameters (outputRangeStart, outputRangeEnd).
 
 ```
-"property" : { "log-scaled" : [inputValue, maxInputValue, optional outputRangeStart, optional outputRangeEnd] }
+"property" : { "log-scale" : [inputValue, maxInputValue, optional outputRangeStart, optional outputRangeEnd] }
 
 Example:
-"property" : { "log-scaled" : [2400, 8848] }        
+"property" : { "log-scale" : [2400, 8848] }        
 ```
