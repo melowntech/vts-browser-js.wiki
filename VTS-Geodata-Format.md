@@ -347,6 +347,12 @@ LabelOutline = [double outlineThickness, double textThickness, double textBlurri
      value 20 represents maximum blur applied
 ```
 
+```
+   HysteresisParams = [uint timeToAppear, uint timeToDisappear, string uniqueId, bool fadeEnabled]
+
+   # timeToAppear, timeToDisappear - time is in miliseconds
+```
+
 ### Classification structures
 
 ```
@@ -411,6 +417,8 @@ Layer = {
                                        scr-count7. (default = null)
    importance-weight : double        # sets additional weight to importance-source
                                        value (default = 1)
+   hysteresis: HysteresisParams      # set how fast feature apear or disapear to
+                                       the map (default = null)
 
    line : bool                       # draw line feature (default = false)
    line-flat : bool                  # instead of having uniform pixel width the 
