@@ -406,9 +406,9 @@ Layer = {
                                        mapFeaturesReduceMode. See Browser
                                        documentation. Supported value range is
                                        0 - 100. Scale is interpreted as 
-                                       logarithmic. The feature works only when
-                                       mapFeaturesReduceMode is set to scr-count7.
-                                       (default = null)
+                                       logarithmic. This feature works only when
+                                       mapFeaturesReduceMode value is set to
+                                       scr-count7. (default = null)
    importance-weight : double        # sets additional weight to importance-source
                                        value (default = 1)
 
