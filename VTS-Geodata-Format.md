@@ -667,7 +667,7 @@ Example:
 
 
 #### String functions:
-Supported functions are: 'strlen' - length of the string, 'str2num' - converts string to the number, 'lowercase', 'uppercase', 'capitalize', 'has-fonts' - returns whether the font array contain all glyphs for the string, 'has-latin' - returns whether string contains some Latin characters, 'is-cjk' - returns whether string contain only CJK (Chinese, Japanese, Korean) characters
+Supported functions are: 'strlen' - length of the string, 'str2num' - converts string to the number, 'lowercase', 'uppercase', 'capitalize', 'has-fonts' - returns whether the font array contain all glyphs for the string, 'has-latin' - returns whether string contains some Latin characters, 'is-cjk' - returns whether string contain only CJK (Chinese, Japanese, Korean) characters, 'trim' - removes white chars at the beginning and end of the string
 
 ```
 Example:
@@ -703,9 +703,8 @@ Examples:
 "property" : { "linear2" : ["$elevation",  [[1000, 42], [8000, 85]]] }  
 
 "property" : { "linear2" : ["#lod",  [[5, [0,255,0,255]], [17, [255,0,0,255]]]] }  
-
-
 ```
+
 #### Lod-scaled function:
 This function takes as input LOD and corresponding value for that LOD and returns value scaled for the current LOD. The value of the second function parameter can be only number. Third parameter is optional. Default value for the third parameter is 1. Smaller values than 1 means that values became larger relatively to previous LOD level. Larger values than 1 means that values became smaller relatively to previous LOD level. 
 
@@ -718,6 +717,12 @@ Example:
 "property" : { "lod-scaled" : [5, 20, 1] }        
 ```
 
+#### Log-scaled function:
+This function convert input value in to the logarithmic scale. You have to provide maximum range of the input value (maxInputValue). Resulting value is usually in the range 0 - 100. You can specify you own range by setting optional parameters (outputRangeStart, outputRangeEnd).
 
+```
+"property" : { "log-scaled" : [inputValue, maxInputValue, optional outputRangeStart, optional outputRangeEnd] }
 
-
+Example:
+"property" : { "log-scaled" : [2400, 8848] }        
+```
