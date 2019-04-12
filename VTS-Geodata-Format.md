@@ -401,6 +401,13 @@ Layer = {
                                        (default = null)
    inherit : string                  # id of style from which will be properties
                                        inherited (default = "")
+   importance-source : double        # sets how much is feature important when
+                                       is number of features reduced by 
+                                       mapFeaturesReduceMode. See Browser
+                                       documentation. Supported value range is
+                                       0 - 100. (default = null)
+   importance-weight : double        # sets additional weight to importance-source
+                                       value (default = 1)
 
    line : bool                       # draw line feature (default = false)
    line-flat : bool                  # instead of having uniform pixel width the 
@@ -578,10 +585,17 @@ or can use constant:
     "property" : "@name-of-constant"
 ```
 
+
 or can use property of PointArray or LineString object:
 
 ```
     "property" : "$name-of-property"
+```
+
+or can use local variable ([read more](#local-variables)):
+
+```
+    "property" : "&name-of-local-variable"
 ```
 
 or can use function.
@@ -597,6 +611,19 @@ Example:
 ```
 Example of included function values:
 "property" : "Absolute value of temperature property is: {{"abs" : "$temperature"}}" 
+```
+
+#### Local variables
+You can declare these variables similar way as you set layer properties values. Local variables have to start with ampersand character. Main advantage is that you can declare variable inside layer definition and reuse computed value as many times as you want. Local variables exist only inside layer in which they were declared. 
+
+```
+SomeLayer : {
+   "&ColorAsLocalVariable" : [255,0,0,255],
+   "label": true,
+   "label-color": "&ColorAsLocalVariable",
+   "line": true,
+   "line-color": "&ColorAsLocalVariable"
+}
 ```
 
 
