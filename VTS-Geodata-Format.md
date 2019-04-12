@@ -405,7 +405,8 @@ Layer = {
                                        is number of features reduced by 
                                        mapFeaturesReduceMode. See Browser
                                        documentation. Supported value range is
-                                       0 - 100. (default = null)
+                                       0 - 100. Scale is interpreted as 
+                                       logarithmic. (default = null)
    importance-weight : double        # sets additional weight to importance-source
                                        value (default = 1)
 
@@ -718,7 +719,7 @@ Example:
 ```
 
 #### Log-scaled function:
-This function convert input value in to the logarithmic scale. You have to provide maximum range of the input value (maxInputValue). Resulting value is usually in the range 0 - 100. You can specify you own range by setting optional parameters (outputRangeStart, outputRangeEnd).
+This function converts input value in to the logarithmic scale. You have to provide maximum range of the input value (maxInputValue). Resulting value is usually in the range 0 - 100. You can specify your own range by setting optional parameters (outputRangeStart, outputRangeEnd). This function is usually used for computation of importance-source value.
 
 ```
 "property" : { "log-scale" : [inputValue, maxInputValue, optional outputRangeStart, optional outputRangeEnd] }
