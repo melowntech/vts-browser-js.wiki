@@ -16,6 +16,12 @@ Usage of these interfaces is very similar to glMatrix whic is documented at this
 *  vec3 is an array of 3 numbers [x,y,z]
 *  vec4 is an array of 3 numbers [x,y,z,w]
 
+## Dom
+| Method | Returns | Description |
+| -------- | -------- | -------- |
+| preventDefault(&lt;Event&gt;  e) | Null | [More about function](https://developer.mozilla.org/en-US/docs/Web/API/Event/preventDefault) |
+| stopPropagation(&lt;Event&gt;  e) | Null | [More about function](https://developer.mozilla.org/en-US/docs/Web/API/Event/stopPropagation) |
+
 ## Utility
 
 | Method | Returns | Description |
