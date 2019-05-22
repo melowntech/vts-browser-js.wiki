@@ -685,13 +685,30 @@ Example:
 "property" : { "lowercase" : "$someProperty" }  
 ```
 
-#### Discrete2 function:
+#### Map function:
 
-Finds closest `key` `<=` `property` value and returns `value` from corresponding to `[key,value]` pair. `property` values outside `key` range are mapped to `value` corresponding to the closest `key`. `[key,value]` pairs must be sorted by `key` in ascending order. Value of `property` must be numeric, `values` from `[key, value]` pairs may be numeric, boolean or color.
+Finds `[key,value]` pair where `key` is equal to `inputValue` and returns `value` from corresponding to `[key,value]` pair. `defaultValue` is used for `inputValues` which have no corresponding `[key,value]` pair. `key` value can be numeric, boolean or string.
 
 
 ```
-"property" : { "discrete2" : [property, [[key, value],...]] }
+"property" : { "map" : [inputValue, [[key, value],...], defaultValue] }
+
+Examples:
+"property" : { "map" : ["$class",  [["city", "Big Populated Area"], ["town", "Populated Area"]], "We Do Not Know"] }  
+
+"property" : { "map" : ["$name",  [["OldName", "NewName"], ["OldName2", "NewName2"]], "$name"] }  
+
+"property" : { "map" : ["$color",  [["black", [0,0,0,255]], ["red", [255,0,0,255]]], [255,255,255,255]] }  
+
+```
+
+#### Discrete2 function:
+
+Finds closest `key` to `inputValue` (`<=`) and returns `value` from corresponding to `[key,value]` pair. `inputValues` outside `key` range are mapped to `value` corresponding to the closest `key`. `[key,value]` pairs must be sorted by `key` in ascending order. Value of `inputValue` must be numeric, `values` from `[key, value]` pairs may be numeric, boolean or color.
+
+
+```
+"property" : { "discrete2" : [inputValue, [[key, value],...]] }
 
 Examples:
 "property" : { "discrete2" : ["$population",  [[1000, 20], [2000, 30]]] }  
@@ -704,11 +721,11 @@ Examples:
 
 #### Linear2 function:
 
-Returns a linear interpolation of `values` from `[key, value]` pairs adjacent to `property` value. `property` values outside `key` range are mapped to `value` corresponding to the closest `key`. `[key,value]` pairs must be sorted by `key` in ascending order. Value of `property` must be numeric, `values` from `[key, value]` pairs may be numeric or color.
+Returns a linear interpolation of `values` from `[key, value]` pairs adjacent to `inputValue`. `inputValues` outside `key` range are mapped to `value` corresponding to the closest `key`. `[key,value]` pairs must be sorted by `key` in ascending order. Value of `property` must be numeric, `values` from `[key, value]` pairs may be numeric or color.
 
 
 ```
-"property" : { "linear2" : [property, [[key, value],...]] }
+"property" : { "linear2" : [inputValue, [[key, value],...]] }
 
 Examples:
 "property" : { "linear2" : ["$elevation",  [[1000, 42], [8000, 85]]] }  
