@@ -447,7 +447,7 @@ Layer = {
    line-label-color2 : RGBA          # color of the text outline
                                        (default = [0,0,0,255])
    line-label-outline : LabelOutline # style of the text outline
-                                       (default = [0.25,0.75,2.2,2.2])
+                                       (default = [0.27,0.75,2.2,2.2])
    line-label-source : string        # name of feature property from which will be
                                        label text used (default = "$name")
    line-label-size : double          # font size in meters (default = 1)
