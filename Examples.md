@@ -6,7 +6,7 @@ Basic example which shows how to display the map in the webpage
 ### [Flights](https://jsfiddle.net/ycLt5b6p/)
 Example showing how to fly between locations using browser's autopilot capabilities.
 
-### [Switching bound layers](https://jsfiddle.net/9xr5tx63/)
+### [Switching bound layers](https://jsfiddle.net/jdhakmnt/)
 Layer switcher example, showing how to change bound layer on the surface.
 
 ### [Switching surfaces](https://jsfiddle.net/v2y3kv4t/)
