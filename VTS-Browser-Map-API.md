@@ -37,6 +37,11 @@ This VTS Browser Presenter module provides methods for map.
 | getCurrentCredits | Array of Strings | Returns credits for the currently visible area |
 | getCreditInfo(&lt;String&gt; creditID) | [Credit](#definition-of-credit) | Returns credit info |
 
+## Method for panning position
+| Method | Returns | Description |
+| -------- | -------- | -------- |
+| movePositionCoordsTo(<[Position](#position)> position, &lt;Number&gt; azimuth, &lt;Number&gt; distance, &lt;Number&gt; azimuthCorrectionFactor) | [Position](#position) | Returns the position with moved coordinates. Azimuth units are degrees. Distance units are meters. AzimuthCorrectionFactor sets how is azimuth corrected with changing longitude. Supported values are 0 (not applied) or 1 (applied) |
+
 ## Methods for Conversions
 | Method | Returns | Description |
 | -------- | -------- | -------- |
@@ -48,6 +53,8 @@ This VTS Browser Presenter module provides methods for map.
 | convertCoordsFromPhysToCanvas(&lt;Coords&gt; coords, &lt;) | [Coords](#definition-of-coords) | Converts physical coordinates to canvas coordinates. |
 | convertCoordsFromNavToCameraSpace(&lt;Coords&gt; coords, &lt;String&gt; heightMode) | [Coords](#definition-of-coords) | Converts navigation coordinates to camera coordinates. The camera coordinates are used for matrices in shaders. "heightMode" tells in which height mode are the navigation coordinates. Supported height modes are: "fix","float" |
 | convertCoordsFromPhysToCameraSpace(&lt;Coords&gt; coords, &lt;) | [Coords](#definition-of-coords) | Converts physical coordinates to canvas coordinates. The camera coordinates are used for matrices in shaders. |
+
+
 
 ## Method for Measuring
 | Method | Returns | Description |
