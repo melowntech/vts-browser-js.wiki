@@ -28,6 +28,7 @@ shortcuts will be available:
    * **C** - Display credits
    * **T** - Display internal texture size
  * **Shift+A** - Display bounding boxes for geodata labels and line labels
+ * **Shift+G** - Show texels per poly stats
  * **Shift+X** - Switch fog mode
  * **Shift+M** - Suspend map loader
  * **Shift+H** - Display grid
