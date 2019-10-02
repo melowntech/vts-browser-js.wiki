@@ -480,7 +480,7 @@ Layer = {
    label-source : string             # name of feature property from which will be
                                        label text used (default = "$name")
    label-size : double               # font size in pixels (default = 10)
-   label-color : RGBA                # (default = [0,0,0,255])
+   label-color : RGBA                # (default = [255,255,255,255])
    label-color2 : RGBA               # color of the text outline
                                        (default = [0,0,0,255])
    label-outline : LabelOutline      # style of the text outline
