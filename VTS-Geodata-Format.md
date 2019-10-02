@@ -453,6 +453,11 @@ Layer = {
    line-label-size : double          # font size in meters (default = 1)
    line-label-offset : double        # offset of label from center of line
                                        (default = 0)
+   line-label-no-overlap:            # prevents overlapping labels by hiding labels
+                                       which are rendered later (default = true)
+   line-label-no-overlap-margin: double  # sets margin factor around label
+                                           (default = 1.1)
+ 
    point : bool                      # draw point (default = false)
    point-flat : bool                 # sets whether point will have uniform shape or
                                        will have flat shape (default = false)
