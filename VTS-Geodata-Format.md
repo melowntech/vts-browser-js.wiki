@@ -484,7 +484,7 @@ Layer = {
    label-color2 : RGBA               # color of the text outline
                                        (default = [0,0,0,255])
    label-outline : LabelOutline      # style of the text outline
-                                       (default = [0.25,0.75,2.2,2.2])
+                                       (default = [0.27,0.75,2.2,2.2])
    label-offset : Vec2               # offset in pixels (default = [0,0])
    label-origin : Origin             # (default = "bottom-center")
    label-align : TextAlign           # (default = "center")
