@@ -48,10 +48,21 @@ More examples can be found [here](#more-examples).
 | mapMobileModeAutodect | Bool | true | false | Set whether mobile device is autodetected.  |
 | mapMobileTexelDegradation | Number | 1 | false | Sets how much will the map be degraded in mobile mode. |
 | mapNavSamplesPerViewExtent | Number | 4 | false | Navigation samples per view extent. |
-| mapLoadMode | String | topdown | false |  Sets how will be map loaded. Possible values are: "topdown", "fit", "fitonly".  The "topdown" mode load map gradually from lower detail to final detail level.  The "fit" mode loads map only in final detail level with some detail tolerance during map navigation. The "fitonly" mode loads map only in final detail level, but without detail tolerance during map navigation. |
+| mapLoadMode | String | topdown | false | [Read more](#load-modes) |
+| mapFeaturesReduceMode | string | scr-count1 | false | [Read more](#load-modes) |
+| mapFeaturesReduceParams | Array Numbers | [0, 0, 0, 0, 0] | false | [Read more](#load-modes) |
 | rendererAntialiasing | Bool | true | false | Set whether rendered primitives will be antialiased |
 | rendererAllowScreenshots | Bool | false | false | Set whether screenshots of color buffer are allowed |
 | rendererAntialiasing | Bool | true | false | Set whether rendered primitives will be antialiased |
+
+### Load modes
+Sets how will be map loaded. Possible values are: "topdown", "fit", "fitonly".  The "topdown" mode load map gradually from lower detail to final detail level.  The "fit" mode loads map only in final detail level with some detail tolerance during map navigation. The "fitonly" mode loads map only in final detail level, but without detail tolerance during map navigation.
+
+### Geodata reduce modes
+Sets how geodata features will be reduced. Supported values are: "scr-count1", "scr-count7". The mode "scr-count1" is only used to disable "scr-count7". The mode "scr-count7" will reduce number of rendered geodata features (works only for: points,labels,icons) to density defined by mapFeaturesReduceParams. Which features are more important then other is based on value of feature property "importace-source" (defined in [geodata styles](https://github.com/melowntech/vts-browser-js/wiki/VTS-Geodata-Format#layers-structure)).
+
+#### Reduce modes parameters
+Sets parameters for mapFeaturesReduceMode. Default values for "scr-count1" are [0, 0, 0, 0, 0]. The mode "scr-count7" have following parameters [margin, density, distanceWeight, visibilityEnabled, visibilityThreshold]. First parameter is margin around labels or icons (units are inches). Second parameter is density which defines maximum number of geodata features per  square inch. Third parameter defines how much distance affects resulting importance. Fourth parameter enables or disables visibility test (0 - disabled, 1 - enabled). Visibility test means that features which are hidden behind terrain will not be rendered. Fifth parameter sets how far have to be feature behind terrain to be hidden (units are meters). Default values for "scr-count7" are [0.05,999,1,0,1000].
 
 ## Events
 ### Creating Event Listener
