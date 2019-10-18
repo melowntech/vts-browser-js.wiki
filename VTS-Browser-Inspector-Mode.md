@@ -27,6 +27,7 @@ shortcuts will be available:
    * **N** - Display metanode information
    * **C** - Display credits
    * **T** - Display internal texture size
+   * **G** - Display only geodata bboxes
  * **Shift+A** - Display bounding boxes for geodata labels and line labels
  * **Shift+G** - Show texels per poly stats
  * **Shift+X** - Switch fog mode
