@@ -15,5 +15,8 @@
 #### VTS File Format
  * [Geodata](VTS-Geodata-Format)
 
+#### VTS Browser Inspector Mode
+ * [Inspector](VTS-Browser-Inspector-Mode)
+
 #### Examples
  * [Live examples in JSFiddle](https://github.com/Melown/vts-browser-js/wiki/Examples)
