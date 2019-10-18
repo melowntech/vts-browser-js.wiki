@@ -29,12 +29,14 @@ shortcuts will be available:
    * **T** - Display internal texture size
    * **G** - Display only geodata bboxes
  * **Shift+A** - Display bounding boxes for geodata labels and line labels
+ * **Shift+K** - Display hidden geodata labels and line labels
  * **Shift+G** - Show texels per poly stats
  * **Shift+X** - Switch fog mode
  * **Shift+M** - Suspend map loader
  * **Shift+H** - Display grid
  * **Shift+O** - Switch orthographics projection
  * **Shift+Q** - Switch view mode obj/subj
+ * **Shift+N** - Render map without interruption - good for FPS measurements 
 
 ## Tricks which works without Inspector Mode
 * **Ctrl+Alt+Shift+MouseWheel** - Change FOV
