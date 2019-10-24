@@ -353,6 +353,14 @@ LabelOutline = [double outlineThinness, double textThinness, double textBlurrine
    # timeToAppear, timeToDisappear - time is in miliseconds
 ```
 
+```
+   VisibilitySwitchParams  = [[key, layer], ...]
+```
+
+VisibilitySwitchParams is array of key-layer pairs. Particular key-layer pair is dynamically selected from current view extent similar way as [Discrete2](#discrete2-function) function works. Key values represents particular view extents (numbers) and layers are IDs of particular layers (strings). Layers can also have null value (nothing will be rendered for that range).
+
+
+
 ### Classification structures
 
 ```
@@ -417,6 +425,7 @@ Layer = {
                                        scr-count7. (default = null)
    importance-weight : double        # sets additional weight to importance-source
                                        value (default = 1)
+
    hysteresis: HysteresisParams      # set how fast feature apear or disapear to
                                        the map (default = null)
 
@@ -541,6 +550,11 @@ Layer = {
                                        by its radius (meters). Used form: [radius,
                                        radiusMultiplicator, minViewExtent, maxViewExtent]
                                        (default = null)
+
+   visibility-switch: VisibilitySwitchParams  # sets which layers will be used for
+                                                particular view extent ranges
+                                                (default = null)
+
    culling : double                  # sets angle (between eye and feature ground normal)
                                        after which feature will not visible. For example 
                                        when features on the opposite side of the planet
