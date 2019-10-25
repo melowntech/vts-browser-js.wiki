@@ -429,6 +429,7 @@ Layer = {
    pack : bool                       # sets that label and icon will act as one
                                        element. They will for example hide and show
                                        as one or share same position on label stick.
+                                       (default = false)
 
    hysteresis: HysteresisParams      # set how fast feature apear or disapear to
                                        the map (default = null)
