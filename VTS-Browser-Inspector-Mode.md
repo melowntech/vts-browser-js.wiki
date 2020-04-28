@@ -38,6 +38,7 @@ shortcuts will be available:
  * **Shift+O** - Switch orthographics projection
  * **Shift+Q** - Switch view mode obj/subj
  * **Shift+C** - Render map without interruption - good for FPS measurements 
+ * **Shift+Z** - Unlimited zoom
 
 ## Tricks which works without Inspector Mode
 * **Ctrl+Alt+Shift+MouseWheel** - Change FOV
