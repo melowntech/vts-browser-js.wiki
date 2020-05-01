@@ -7,6 +7,7 @@ VTS Browser allows you to enable inspector mode which provides more information 
  * **Shift+S** - Show statistics
  * **Shift+R** - Show statistic graphs
  * **Shift+V** - Show map view panel
+ * **Shift+E** - Show style editor
  * **Shift+W** - Display wireframe
  * **Shift+F** - Display flat shaded
  * **Shift+L** - Display terrain scan
