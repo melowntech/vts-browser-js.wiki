@@ -2,12 +2,7 @@
 
 # VTS Browser JS
 
-The VTS Browser JS is a *JavaScript WebGL rendering engine* used and developed by Melown Technologies SE (http://melowntech.com) as part of their VTS 3D map streaming and rendering stack.
-
-## Examples
- * [Live examples in JSFiddle](https://github.com/Melown/vts-browser-js/wiki/Examples)
- * [Intergeo presentation](https://www.melowntech.com/intergeo2017/)
- * [Mercury](https://www.melowntech.com/mercury/)
+The VTS Browser JS was a *JavaScript WebGL rendering engine* used and developed by Melown Technologies SE (http://melowntech.com) as part of their VTS 3D map streaming and rendering stack.
 
 ## Pre-built libraries and demos
 In case you do not want to build library, there is a [link](https://github.com/Melown/vts-browser-js/releases) where you can find latest compiled libraries with demo examples.
@@ -31,6 +26,3 @@ The VTS Browser JS provides two interfaces VTS Browser API and VTS Browser Core 
 
 ## VTS File Formats
  * [Geodata](VTS-Geodata-Format)
-
-## Examples
- * [Live examples in JSFiddle](https://github.com/Melown/vts-browser-js/wiki/Examples)
