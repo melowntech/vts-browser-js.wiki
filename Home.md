@@ -1,3 +1,5 @@
+**_NOTE:_** VTS Geospatial project is not maintained anymore. Informations in this project might not be accurate or up-to-date.
+
 # VTS Browser JS
 
 The VTS Browser JS is a *JavaScript WebGL rendering engine* used and developed by Melown Technologies SE (http://melowntech.com) as part of their VTS 3D map streaming and rendering stack.
